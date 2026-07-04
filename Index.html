@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Pandit Dharmendra Dwivedi | Vastu Shashtra & Astrology Services
+</title>
+
+<meta name="description"
+content="Vastu Consultant, Astrology, Puja, Grah Pravesh, Kundli Consultation & Religious Services.">
+<link rel="icon"
+type="image/png"sizes="192x192"
+href="file_000000001dcc71f8a65b2157f5fe114b.png">
+<link rel="stylesheet" href="Style.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color"content="#2d1b18">
+
+</head>
+
+<body>
+<div class="navbar">
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="top-buttons">
+
+<a href="https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20consultation%20chahiye">
+<button class="whatsapp-btn">WhatsApp</button>
+</a>
+
+<a href="tel:+917385540787">
+<button class="book-btn">📞 Book Consultation</button>
+</a>
+</div>
+<div class="side-menu" id="menu">
+<a href="#about">🙏 About</a>
+<a href="#services">⭐ Services</a>
+<a href="#horoscope">🔮 Horoscope</a>
+<a href="#panchang">🪔 Panchang</a>
+<a href="#payment">💳 Fees</a>
+<a href="#booking">📅 Book</a>
+<a href="#contact">📩 Contact</a>
+</div>
+</div>
+<section class="hero">
+
+<div class="header">
+
+<img src="file_000000001dcc71f8a65b2157f5fe114b.png"
+class="profile-pic">
+
+<h1>Pandit Dharmendra Dwivedi</h1>
+<p class="tagline">Vedic Astrologer • Vastu Consultant</p>
+<div class="highlights">
+
+<p>🕉️ 10+ Years Experience</p>
+
+<p>🌍 Online Consultation Available</p>
+
+<p>📞 Same Day Appointment</p>
+
+</div>
+</div>
+
+<h3>Vastu Shastra & Astrology Services</h3>
+
+<p>
+Traditional Vedic Guidance for Life,<br>
+Home & Spiritual Growth
+</p>
+<div class="trust-line">
+✨ Trusted by Families Across India
+</div>
+</section>
+
+
+<section id="services" class="services">
+<div id="todayServices"></div>
+<div onclick="window.open('https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20Kundli%20Consultation%20chahiye')">
+🔮 Kundli Consultation
+</div>
+
+<div onclick="window.open('https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20Vastu%20Consultation%20chahiye')">
+🏠 Vastu Consultation
+</div>
+
+<div onclick="window.open('https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20Grah%20Shanti%20Puja%20ki%20jaankari%20chahiye')">
+🪔 Grah Shanti Puja
+</div>
+
+<div onclick="window.open('https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20Astrology%20Guidance%20chahiye')">
+📿 Astrology Guidance
+</div>
+
+<div class="final-cta"
+onclick="window.open('https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20consultation%20book%20karna%20hai')">
+
+📞 Book Your Consultation Today
+
+</div>
+</section>
+<div id="bookAppointment" class="appointment-box">
+
+<h2>📅 Book Appointment</h2>
+
+<input id="custName"
+type="text"
+placeholder="Your Name">
+
+<input id="custPhone"type="tel"
+placeholder="WhatsApp Number">
+
+<label for="customerPhoto">📸 Customer Photo (Optional)</label>
+
+<input type="file"id="customerPhoto"
+accept="image/*">
+
+<img id="photoPreview"style="display:none;width:100px;height:100px;border-radius:12px;margin-top:10px;object-fit:cover;border:2px solid #d6a642;">
+
+<div class="date-box">
+<input id="bookDate" type="date" required>
+<span>📅 Choose Date</span>
+</div>
+
+<div class="date-box">
+<input id="bookTime" type="time" required>
+<span>🕒 Choose Time</span>
+</div>
+<button id="bookBtn" onclick="bookAppointment()">
+📞 Confirm Booking
+</button>
+<div id="bookingHistory"></div>
+
+</div>
+
+<section id="horoscope" class="horoscope">
+
+<h2>🔮 आज का राशिफल</h2>
+<div id="todayHoroscope" style="margin:20px 0 35px 
+;"></div>
+
+<div style="margin-bottom:40px;">
+<marquee direction="left" scrollamount="4">
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♈ मेष</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♉ वृषभ</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♊ मिथुन</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♋ कर्क</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♌ सिंह</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♍ कन्या</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♎ तुला</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♏ वृश्चिक</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♐ धनु</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♑ मकर</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♒ कुंभ</a>&nbsp;&nbsp;
+
+<a href="https://www.drikpanchang.com/rashifal/" target="_blank" style="color:#fff;text-decoration:none;font-weight:900;">♓ मीन</a>
+
+</marquee>
+<div class="today-rashifal">
+<p id="daily-rashi">
+आज का दिन शुभ रहेगा। नए कार्य शुरू करने से लाभ मिलेगा।
+</p>
+</div>
+</div>
+<a
+href="https://www.drikpanchang.com/rashifal/"
+target="_blank">
+
+<button class="map-btn">
+🔮 पूरा राशिफल देखें
+</button>
+</a>
+</section>
+
+
+<section id="panchang" class="panchang">
+
+<h2>🪔 आज का हिन्दू पंचांग</h2>
+<div id="todayPanchang" style="margin:20px 0 35px 0;"></div>
+</div>
+
+<p>
+तिथि • वार • नक्षत्र • शुभ मुहूर्त • राहुकाल
+</p>
+<div style="margin-bottom:35px;">
+
+<marquee direction="left" scrollamount="4">
+<span style="color:#fff;font-size:20px;font-weight:700;">
+<a href="https://www.drikpanchang.com/panchang/hindu-panchangs.html??lang=hi" target="_blank" style="color:#fff;text-decoration:none;">📅 तिथि</a>
+• 
+<a href="https://www.drikpanchang.com/panchang/day-panchang.html?lang=hi" target="_blank" style="color:#fff;text-decoration:none;">🪔 वार</a>
+•
+<a href="https://www.drikpanchang.com/panchang/nakshatra.html?lang=hi" target="_blank" style="color:#fff;text-decoration:none;">⭐ नक्षत्र</a>
+•
+<a href="https://www.drikpanchang.com/muhurat/shubha-muhurta.html" target="_blank" style="color:#fff;text-decoration:none;">⏰ शुभ मुहूर्त</a>
+•
+<a href="https://www.drikpanchang.com/panchang/rahu-kaal.html?lang=hi" target="_blank" style="color:#fff;text-decoration:none;">🌑 राहुकाल</a>
+•
+<a href="https://www.drikpanchang.com/sunrise/" target="_blank" style="color:#fff;text-decoration:none;">🌅 सूर्योदय</a>
+•
+<a href="https://www.drikpanchang.com/sunset/" target="_blank" style="color:#fff;text-decoration:none;">🌇 सूर्यास्त</a>
+</span>
+</marquee>
+</div>
+<a href="https://www.drikpanchang.com/panchang/hindu-panchangs.html"
+target="_blank">
+
+<button class="map-btn">
+🪔 हिन्दी पंचांग देखें
+</button>
+
+</a>
+
+</section>
+<div class="bottom-line">
+✨ Guidance • Remedies • Consultation
+</div>
+<div class="contact">
+
+<a href="tel:+917385540787">
+<button class="book">
+📞 Call Now
+</button>
+</a>
+
+<a href="https://wa.me/917385540787?text=Namaste%20Pandit%20Ji,%20mujhe%20consultation%20chahiye">
+  <button class="whatsapp-btn">
+💬 WhatsApp
+</button>
+</a>
+
+
+</div>
+
+<section class="location">
+
+<h2>📍 Location</h2>
+
+<p>Virar West, Mumbai</p>
+
+<div class="map-wrap">
+
+<iframe
+src="https://maps.google.com/maps?q=Virar%20West%20Mumbai&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="300"
+style="border:0;border-radius:20px;"
+loading="lazy">
+</iframe>
+
+</div>
+
+<a href="https://maps.google.com" target="_blank">
+<button class="map-btn">
+🗺️ Open Map
+</button>
+</a>
+
+</section>
+
+<section class="why">
+
+<h2>✨ Why Choose Us</h2>
+
+<div>✔️ Vedic Astrology</div>
+
+<div>✔️ Personal Consultation</div>
+
+<div>✔️ Accurate Guidance</div>
+
+<div>✔️ Online & Offline Services</div>
+
+</section>
+<section class="reviews">
+  <h2>⭐ Client Reviews</h2>
+  
+  <div id="testimonialBox" class="review-box"></div>
+  
+<div class="review-box">
+★★★★★  
+बहुत अच्छा परामर्श मिला।
+</div>
+<div class="review-box">
+★★★★★  
+वास्तु सुझाव से लाभ हुआ।
+</div>
+  
+<h2>⭐ Google Reviews</h2>
+
+<!-- Elfsight Google Reviews | Untitled Google Reviews -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-35fcd4db-aa1c-4fc3-a5be-3e5e77c7b7ed" data-elfsight-app-lazy></div>
+</section>
+
+<section class="gallery"><h2>🪔 Gallery</h2>
+<div class="gallery-grid">
+  <img loading="lazy"decoding="async"onclick="openImg(this.src)"
+  src="file_00000000acc07209950011231a230852 (1).png">
+
+<img
+loading="lazy"
+decoding="async"
+onclick="openImg(this.src)"
+src="file_0000000032e87208b77320b120f520f0.png">
+
+<img
+loading="lazy"
+decoding="async"
+onclick="openImg(this.src)"
+src="IMG-20250628-WA0006~2.jpg">
+
+<img
+loading="lazy"
+decoding="async"
+onclick="openImg(this.src)"
+src="IMG-20250810-WA0010.jpg">
+  </div></section>
+  
+  <section id="about">
+
+<h2>🙏 About Us</h2>
+
+<div class="about-card">
+
+<h3>Pandit Dharmendra Dwivedi</h3>
+
+<p>Vastu Consultant | Astrologer | Priest</p>
+
+<p>
+वैदिक ज्योतिष, वास्तु परामर्श, गृह प्रवेश,
+विवाह संस्कार, शांति पाठ, अनुष्ठान एवं
+धार्मिक सेवाओं में अनुभव।
+</p>
+
+<p>
+ऑनलाइन एवं ऑफलाइन परामर्श उपलब्ध।
+</p>
+
+</div>
+
+</section>
+  <section id="payment" class="payment">
+
+<h2>💳 Kundli Consultation Fees</h2>
+
+<p class="fee">
+कुंडली परामर्श शुल्क ₹1101
+</p>
+
+<div class="upi-box">
+
+UPI: dwivedi.dharmendra471@axl
+
+</div>
+
+<button
+class="map-btn"
+onclick="window.location.href='upi://pay?pa=dwivedi.dharmendra471@axl&pn=Pandit%20Dharmendra%20Dwivedi&am=1101&cu=INR'">
+
+Pay ₹1101
+
+</button>
+
+<div class="qr-section">
+
+<p>या QR Scan करके Payment करें</p>
+
+<img
+src="IMG-20260207-WA0001 (1).jpg"
+class="qr-code">
+
+</div>
+
+<p class="note">
+Payment के बाद WhatsApp पर Screenshot + जन्म विवरण भेजें
+</p>
+
+</section>
+  <section id="booking" class="booking">
+<h2>📅 Book Appointment</h2>
+<a href="https://wa.me/917385540787?text=Namaste%20Pandit%20Ji%2C%20mujhe%20appointment%20book%20karna%20hai">
+<button class="map-btn">
+Book Now
+</button>
+</a>
+</section>
+<section id="contact" class="contact-form">
+<h2>Contact Us</h2>
+<form onsubmit="sendMsg(); return false;">
+<input
+id="name"
+type="text"
+placeholder="Your Name">
+<input
+id="mobile"
+type="tel"
+placeholder="Mobile Number">
+  <select id="service" required>
+<option value="" selected disabled>
+Select Service
+</option>
+<option>🔮 Kundli Consultation</option>
+<option>🏠 Vastu Consultation</option>
+<option>🪔 Grah Shanti Puja</option>
+<option>📅 Online Appointment</option>
+</select>
+<textarea
+id="message"
+placeholder="Write your message">
+</textarea>
+<button class="map-btn send-btn">
+Send Inquiry
+</button>
+</form>
+</section>
+
+
+
+<a
+href="https://wa.me/917385540787?text=Namaste%20Pandit%20Ji"
+class="floating-wa">
+
+💬
+
+</a>
+
+<section class="faq" style="padding:40px 20px;">
+
+<h2>❓ FAQ</h2>
+
+<details style="background:rgba(255,255,255,.06);border:1px solid rgba(255,215,120,.25);border-radius:20px;padding:18px;margin-bottom:15px;">
+<summary>Consultation Fees?</summary>
+<p>कुंडली परामर्श शुल्क ₹1101</p>
+</details>
+
+<details style="background:rgba(255,255,255,.06);border:1px solid rgba(255,215,120,.25);border-radius:20px;padding:18px;margin-bottom:15px;">
+<summary>Online Consultation Available?</summary>
+<p>हाँ, Online Consultation उपलब्ध है</p>
+</details>
+
+<details style="background:rgba(255,255,255,.06);border:1px solid rgba(255,215,120,.25);border-radius:20px;padding:18px;margin-bottom:15px;">
+<summary>Appointment कैसे करें?</summary>
+<p>WhatsApp या Call करके</p>
+</details>
+
+<details style="background:rgba(255,255,255,.06);border:1px solid rgba(255,215,120,.25);border-radius:20px;padding:18px;margin-bottom:15px;">
+<summary>Service Area?</summary>
+<p>Mumbai, Palghar, Vasai-Virar</p>
+</details>
+
+</section>
+
+<section class="reviews">
+
+<h2>⭐ Customer Reviews</h2>
+
+<div class="review-card">
+★★★★★
+<p>"बहुत अच्छा अनुभव रहा।"</p>
+<span>– Customer</span>
+</div>
+
+<div class="review-card">
+★★★★★
+<p>"कुंडली और वास्तु परामर्श बहुत अच्छा मिला।"</p>
+<span>– Customer</span>
+</div>
+</section>
+
+<div style="text-align:center;margin:35px 0;">
+<button class="float-btn"
+style="width:300px; height:60px;
+background:#f0c46c;
+color:#111;
+border:none;
+border-radius:30px;
+box-shadow:0 0 40px rgba(240,196,108,.55);
+font-size:20px;
+font-weight:700;
+position:relative;
+top:0;
+animation:floatBtn 2s infinite alternate;
+"
+onclick="location.href='#contact'">
+📞 Book Consultation
+</button>
+</div>
+
+<section class="daily-remedy"
+style="
+margin:60px 20px;
+padding:35px;
+background:rgba(255,255,255,.06);
+border-radius:25px;
+text-align:center;
+border:1px solid rgba(240,196,108,.25);">
+<h2>🪔 आज का उपाय</h2>
+<p id="daily-remedy"></p>
+
+<h2>📿 आज का मंत्र</h2>
+
+<p id="daily-mantra"
+class="mantra"
+style="font-size:28px;color:#f0c46c;font-weight:700;">
+</p>
+
+</section>
+
+<footer class="footer" id="contact">
+
+<div class="footer-logo">
+🪔 Pandit Dharmendra Dwivedi
+</div>
+
+<p>
+Vastu • Astrology • Puja
+</p>
+
+<p>
+Virar West, Mumbai
+</p>
+
+<p>
+© 2026 All Rights Reserved
+</p>
+
+<div class="footer-links">
+
+<a href="#about"
+style="color:#d9a441;text-decoration:none;">
+About
+</a>
+
+<span>•</span>
+
+<a href="#services"
+style="color:#d9a441;text-decoration:none;">
+Services
+</a>
+
+<span>•</span>
+
+<a href="#contact"
+style="color:#d9a441;text-decoration:none;">
+Contact
+</a>
+
+<span>•</span>
+
+<a href="https://wa.me/917385540787"
+style="color:#d9a441;text-decoration:none;">
+WhatsApp
+</a>
+
+</div>
+
+</footer>
+
+<div class="img-popup" onclick="closeImg()">
+<img id="popup-img">
+</div>
+<button id="topBtn" onclick="topFunction()">⬆️</button>
+
+<section id="admin">
+
+<h2>⚙️ Admin Panel</h2>
+
+<input
+id="adminPassword"
+type="password"
+placeholder="Admin Password">
+
+<button
+id="loginBtn"
+onclick="loginAdmin()">
+Login
+</button>
+
+<div id="adminBox" style="display:none;">
+  <div class="admin-top">
+
+<button
+id="exportBtn"
+onclick="exportBookings()">
+📄 Export CSV
+</button>
+
+<button onclick="backupData()">
+📤 Backup JSON
+</button>
+
+<button onclick="document.getElementById('restoreFile').click()">
+📥 Restore JSON
+</button>
+
+<input
+type="file"
+id="restoreFile"
+accept=".json"
+style="display:none"
+onchange="importBackup(event)">
+
+<button
+id="logoutBtn"
+onclick="logoutAdmin()"
+style="display:none;">
+Logout Admin
+</button>
+
+<input
+id="newPass"
+type="password"
+placeholder="New Admin Password">
+
+<button
+id="changePassBtn"
+onclick="changePassword()">
+🔐 Change Password
+</button>
+</div>
+
+<div class="next-booking-card">
+<h3>📌 Next Appointment</h3>
+
+<div id="nextBookingName">No Upcoming Booking</div>
+<div id="nextBookingDate"></div>
+<div id="nextBookingTime"></div>
+
+<div class="next-actions">
+
+<button id="nextCallBtn">📞 Call</button>
+
+<button id="nextWhatsappBtn">💬 WhatsApp</button>
+
+<button id="nextViewBtn" onclick="scrollToBooking()">
+👁 View Booking
+</button>
+</div>
+<h3>🔔 Tomorrow Appointments</h3>
+<div id="tomorrowBookingList"></div>
+
+</div>
+
+<div class="dashboard-stats">
+
+<div class="stat-card">
+<div class="stat-number" id="todayCount">0</div>
+<div class="stat-label">📅 Today</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="totalBookings">0</div>
+<div class="stat-label">📋 Total</div>
+</div>
+<div class="stat-card">
+<div class=" stat-number" id="pendingCount">0</div>
+<div class="stat-label">⏳ Pending</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="historyCount">0</div>
+<div class="stat-label">✅ Completed</div>
+</div>
+<div class="stat-card">
+<div class="stat-number" id="paidCount">0</div>
+<div class="stat-label">💰 Paid</div>
+</div>
+<div class="stat-card">
+    <div class="stat-number" id="earningsCount">₹0</div>
+    <div class="stat-label">💰 Earnings</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="unpaidCount">0</div>
+<div class="stat-label">💸 Unpaid</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="todayEarnings">₹0</div>
+<div class="stat-label">💰 Today Earnings</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="monthEarnings">₹0</div>
+<div class="stat-label">📅 Month Earnings</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-number" id="totalEarnings">₹0</div>
+<div class="stat-label">🏆 Total Earnings</div>
+</div>
+</div>
+<div class="stat-card" onclick="openCustomerModal()">
+<div class="stat-number" id="totalCustomers">0</div>
+<div class="stat-label">👥 Total Customers</div>
+</div>
+
+<div class="stat-card" onclick="openReceiptModal()">
+    <div class="stat-number" id="totalReceipts">0</div>
+    <div class="stat-label">🧾 Total Receipts</div>
+</div>
+
+<h3>📊 Dashboard Analytics</h3>
+<div class="graph-box">
+    <canvas id="bookingChart"></canvas>
+</div>
+<div class="graph-box">
+    <canvas id="incomeChart"></canvas>
+</div>
+<h3>🏆 Top 10 Customers</h3>
+
+<div class="top-customers-card">
+    <div id="topCustomersList">
+        No customer data available.
+    </div>
+</div>
+
+<!-- Customer Profile Popup -->
+<div id="customerProfileModal" class="popup-overlay" style="display:none;">
+<div class="popup-box">
+<span class="close-popup"
+onclick="closeCustomerProfile()">
+✖
+</span>
+<div id="customerProfileContent">
+</div>
+</div>
+</div>
+
+
+<h3>📅 Booking</h3>
+<button id="showAllBtn" class="show-all-btn" onclick="showAllBookings()">
+📋 Show All Bookings
+</button>
+<input
+id="bookingSearch"
+type="text"
+placeholder="🔍 Search by Name / Mobile / Date"
+onkeyup="searchBooking()"
+class="search-box">
+
+<div class="calendar-header">
+    <button onclick="prevMonth()">◀</button>
+    <h3 id="calendarTitle">📅 Booking Calendar</h3>
+    <button onclick="nextMonth()">▶</button>
+</div>
+<div id="calendarWeek"></div>
+<div id="bookingCalendar" class="booking-calendar"></div>
+
+<div id="bookingList"></div>
+
+<h3>📜 Booking History</h3>
+
+<div class="receipt-search">
+<input type="text" id="receiptSearch" 
+placeholder="Enter Receipt No.">
+<button onclick="searchReceipt()">
+🔍 Search Receipt
+</button>
+</div>
+<br><br>
+<div id="historyList"></div>
+
+<textarea
+id="serviceData"
+placeholder="आज का उपाय / मंत्र लिखें">
+</textarea>
+<h3>🔮 आज का राशिफल</h3>
+<textarea id="adminRashifal"></textarea>
+<h3>🪔 आज का पंचांग</h3>
+<textarea id="adminPanchang"></textarea>
+<h3>⭐ Testimonial</h3>
+<input id="reviewName"placeholder="Customer Name">
+<textarea id="reviewText"placeholder="Review">
+</textarea>
+<button
+id="saveBtn"
+onclick="saveAdmin()">
+💾 Save Update
+</button>
+</div>
+</section>
+
+<div id="receiptModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h2>🧾 All Receipts</h2>
+        <div id="receiptList"></div>
+        <br>
+        <button onclick="closeReceiptModal()">Close</button>
+    </div>
+</div>
+<div id="customerModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h2>👥 All Customers</h2>
+        <div id="customerList"></div>
+        <br>
+        <button onclick="closeCustomerModal()">Close</button>
+    </div>
+</div>
+
+
+<script src="Script.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<div id="photoModal" onclick="closePhoto()"
+style="display:none;position:fixed;top:0;left:0;
+width:100%;height:100%;background:rgba(0,0,0,.9);
+z-index:99999;justify-content:center;
+align-items:center;">
+<img id="modalPhoto"style="max-width:95%;max-height:95%;border-radius:12px;">
+</div>
+
+<div id="bookingPopup"style="display:none;position:fixed;top:0;left:0;width:100%;height:100%; background:rgba(0,0,0,.7);z-index:99999;">
+
+<div style="background:#5f4a43;width:92%;max-width:500px;margin:40px auto;padding:15px;border-radius:12px;max-height:80vh;overflow:auto;position:relative;">
+
+<button onclick="closeBookingPopup()"
+style="position:absolute;right:10px;top:10px;font-size:22px;background:none;border:none;color:#fff;">
+✖
+</button>
+<h2 style="color:#fff;">📅 Day Bookings</h2>
+<div id="popupBookingList"></div>
+</div>
+</div>
+</body>
+</html>
