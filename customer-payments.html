@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payments</title>
+
+<link rel="stylesheet" href="Style.css">
+<script src="customer.js"></script>
+
+</head>
+
+<body>
+
+<div class="customer-page">
+
+<h2>💳 Payment History</h2>
+
+<form id="paymentForm" class="payment-box">
+
+<h3>💳 Pay Online</h3>
+
+<img
+src="IMG-20260207-WA0001 (1).jpg" class="payment-qr">
+
+<label>UPI ID</label>
+
+<div class="upi-box">
+<input type="text" id="upiId" value="yourupi@okaxis" readonly>
+<button type="button" onclick="copyUPI()">📋 Copy</button>
+</div>
+
+<div class="payment-summary">
+
+    <div class="summary-row">
+        <span>💰 Total Fees</span>
+        <strong id="totalFees">₹0</strong>
+    </div>
+
+    <div class="summary-row">
+        <span>✅ Partial Paid</span>
+        <strong id="partialPaid">₹0</strong>
+    </div>
+
+    <div class="summary-row balance">
+        <span>💳 Balance</span>
+        <strong id="balanceAmount">₹0</strong>
+    </div>
+
+</div>
+
+<label>Amount</label>
+<input type="number" id="paymentAmount" readonly>
+
+<label>Transaction ID (UTR)</label>
+<input type="text" id="transactionId" placeholder="Enter UTR">
+
+<label>Payment Screenshot</label>
+<input type="file" id="paymentScreenshot" accept="image/*">
+
+<button type="button" class="submit-payment-btn"
+onclick="submitPayment()">
+✅ Submit Payment
+</button>
+
+</form>
+
+<div id="paymentList"></div>
+
+</div>
+
+<script>
+window.onload = function(){
+
+    if(typeof loadCustomerPayments==="function"){
+        loadCustomerPayments();
+    }
+
+};
+</script>
+
+</body>
+</html>

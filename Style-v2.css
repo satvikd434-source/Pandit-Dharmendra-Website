@@ -1,0 +1,1138 @@
+/* ===================================================
+   Pandit Dharmendra Dwivedi
+   Style-v2.css
+   Professional Version 2.0
+=================================================== */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg1:#5b443c;
+    --bg2:#3d2b28;
+
+    --gold:#d9a441;
+    --gold-light:#f0cf84;
+
+    --white:#ffffff;
+
+    --glass:rgba(255,255,255,.08);
+
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+
+    --radius:24px;
+
+    --transition:.30s ease;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+    scroll-padding-top:90px;
+
+}
+
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
+}
+body{
+    background:linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:var(--white);
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+    line-height:1.6;
+    padding-top:100px;
+}
+
+@media(max-width:480px){
+body{
+font-size:15px;
+}
+}
+
+/* ---------- GLOBAL ---------- */
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    transition:var(--transition);
+
+}
+
+section{
+    width:100%;
+    padding:35px 14px;
+    box-sizing:border-box;
+}
+
+h1{
+
+    font-size:30px;
+
+    text-align:center;
+
+    font-weight:700;
+
+}
+
+h2{
+
+    font-size:28px;
+    text-align:center;
+
+    margitom:25px;
+
+    color:var(--gold);
+
+}
+
+h3{
+
+    font-size:22px;
+
+    text-align:center;
+
+    color:var(--gold);
+
+}
+
+p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+/* ----------  ---------- */
+.hero{
+    text-align:center;
+    padding:45px 20px;
+    padding-top:20px;
+}
+
+@media(max-width:768px){
+.hero{
+    padding:15px 15px 35px;
+}
+}
+
+.header{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.profile-pic{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    border:4px solid var(--gold);
+    object-fit:cover;
+    box-shadow:0 0 25px rgba(217,164,65,.45);
+    animation:logoFloat 4s infinite ease-in-out;
+}
+
+@keyframes logoFloat{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+.tagline{
+    margin-top:10px;
+    color:var(--gold);
+    font-size:15px;
+    letter-spacing:1px;
+}
+.highlights{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:22px;
+}
+.highlights p{
+    margin:0;
+    padding:12px 18px;
+    border-radius:40px;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+}
+
+/* ===================================================
+   NAVBAR
+=================================================== */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px;
+    background:#3d2b28;
+    z-index:99999;
+}
+
+.menu-btn{
+    flex:0 0 60px;
+    width:60px;
+    height:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1f6d45;
+    color:#fff;
+    border-radius:18px;
+    font-size:30px;
+    cursor:pointer;
+    box-sizing:border-box;
+}
+
+.whatsapp-link,
+.book-link{
+    flex:1 1 0;
+    display:block;
+    min-width:0;
+}
+
+.top-buttons{
+    display:flex;
+    flex:1;
+    gap:8px;
+    min-width:0;
+}
+
+.top-buttons a{
+    flex:1 1 0;
+    min-width:0;
+    text-decoration:none;
+}
+
+.top-buttons button{
+    width:100%;
+    height:56px;
+    border-radius:18px;
+    font-size:16px;
+    padding:0 8px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.whatsapp-btn,
+.book-btn{
+    width:100%;
+}
+
+
+
+/* ===================================================
+   BUTTONS
+=================================================== */
+.book-btn,
+.book{
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#222;
+    box-shadow:0 8px 18px rgba(217,164,65,.25);
+}
+.whatsapp-btn,
+.whatsapp{
+    background:#25D366;
+    color:#fff;
+    box-shadow:0 8px 18px rgba(37,211,102,.25);
+}
+
+.book-btn:hover,
+.book:hover,
+.whatsapp-btn:hover,
+.whatsapp:hover,
+.map-btn:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.05);
+}
+
+.book-btn:active,
+.book:active,
+.whatsapp-btn:active,
+.whatsapp:active{
+
+    transform:scale(.96);
+
+}
+
+/* ===================================================
+   FLOATING WHATSAPP
+=================================================== */
+
+.floating-wa{
+    position:fixed;
+    right:18px;
+    bottom:20px;
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#25D366;
+    color:#fff;
+    font-size:30px;
+    z-index:99999;
+    box-shadow:0 10px 25px rgba(37,211,102,.45);
+    animation:waFloat 2.5s infinite;
+}
+
+@keyframes waFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* ===================================================
+   SIDE MENU
+=================================================== */
+.side-menu{
+    position:fixed;
+    top:0;
+    left:-280px;
+    width:250px;
+    height:100vh;
+    padding:90px 25px 30px;
+    background:#3d2b28;
+    transition:.35s;
+    z-index:99999;
+}
+
+.side-menu.show{
+    left:0;
+}
+
+.side-menu a{
+    display:block;
+    padding:15px 0;
+    font-size:18px;
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.side-menu a:hover{
+    color:var(--gold);
+    padding-left:10px;
+}
+
+/* ===================================================
+   SERVICES
+=================================================== */
+
+.services{
+    width:100%;
+    padding:25px 18px 45px;
+}
+
+.services>div{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 20px;
+    margin:0 0 16px;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    overflow:hidden;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.services>div:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 12px 30px rgba(217,164,65,.25);
+}
+
+.services>div:active{
+    transform:scale(.98);
+}
+
+#todayServices{
+    margin-bottom:18px;
+}
+
+.service-card{
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.06);
+    margin-bottom:18px;
+}
+
+.service-card span{
+    display:block;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.service-card button{
+    margin-top:14px;
+}
+
+.edit-btn{
+    background:#2196F3;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+.remove-btn{
+    background:#E53935;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.complete-btn{
+    background:#43A047;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.paid-btn{
+    background:#8BC34A;
+    color:#111;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.call-btn{
+    background:#1976D2;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.admin-whatsapp-btn{
+    background:#25D366;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.reminder-btn{
+    background:#FF9800;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.booking-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:18px;
+}
+
+.bottom-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.bottom-buttons button{
+    flex:1;
+    min-width:120px;
+}
+
+.final-cta{
+    background:linear-gradient(
+        135deg,
+        var(--gold),
+        var(--gold-light)
+    ) !important;
+    color:#222;
+    justify-content:center;
+    font-weight:700;
+    font-size:20px;
+}
+
+/* ===================================================
+   HOROSCOPE & PANCHANG
+=================================================== */
+
+.horoscope,
+.panchang{
+    padding:50px 18px;
+    text-align:center;
+}
+
+.horoscope h2,
+.panchang h2{
+    color:var(--gold);
+    margin-bottom:25px;
+}
+
+#todayHoroscope,
+#todayPanchang{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:20px;
+    margin:20px 0 30px;
+    backdrop-filter:blur(10px);
+    line-height:1.8;
+    box-shadow:var(--shadow);
+}
+
+.horoscope marquee,
+.panchang marquee{
+    margin:20px 0;
+    padding:12px;
+    border-radius:16px;
+    background:rgba(255,255,255,.06);
+}
+
+.horoscope a,
+.panchang a{
+    color:#fff;
+    font-weight:600;
+}
+
+.map-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:240px;
+    height:58px;
+    margin-top:20px;
+    border-radius:40px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#222;
+    font-size:18px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(217,164,65,.30);
+}
+
+.map-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ===================================================
+   WHY CHOOSE US
+=================================================== */
+
+.why{
+    padding:50px 18px;
+    text-align:center;
+}
+
+.why h2{
+    margin-bottom:30px;
+}
+.why div{
+    background:rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:20px;
+    margin-bottom:18px;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.30s;
+    font-size:18px;
+}
+
+.why div:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+}
+
+/* ===================================================
+   ABOUT
+=================================================== */
+
+#about{
+    padding:50px 18px;
+}
+
+.about-card{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:25px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+}
+
+.about-card h3{
+    margin-bottom:15px;
+}
+
+.about-card p{
+    margin:14px 0;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ===================================================
+   REVIEWS
+=================================================== */
+
+.reviews{
+    padding:50px 18px;
+    text-align:center;
+}
+
+.review-box,
+.review-card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:20px;
+    margin:18px auto;
+    max-width:700px;
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+    transition:.30s;
+
+}
+
+.review-box:hover,
+.review-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+}
+
+.review-card span{
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+.review-widget{
+    max-width:700px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:22px;
+}
+
+/* ===================================================
+   GALLERY
+=================================================== */
+
+.gallery{
+    padding:50px 18px;
+    text-align:center;
+}
+.gallery-grid{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+}
+
+.gallery-grid::-webkit-scrollbar{
+    display:none;
+}
+
+.gallery-grid img{
+    flex:0 0 100%;
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border-radius:22px;
+    scroll-snap-align:center;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,.08);
+    box-shadow:var(--shadow);
+    transition:.30s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.02);
+}
+
+/* ===================================================
+   IMAGE POPUP
+=================================================== */
+
+.img-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+    padding:20px;
+}
+
+.img-popup.show{
+    display:flex;
+}
+
+.img-popup img{
+    max-width:100%;
+    max-height:100%;
+    border-radius:18px;
+}
+
+/* ===================================================
+   LOCATION
+=================================================== */
+
+.location{
+    padding:50px 18px;
+    text-align:center;
+}
+
+.location p{
+    margin:20px 0;
+}
+
+.map-wrap{
+    overflow:hidden;
+    border-radius:22px;
+    box-shadow:var(--shadow);
+}
+
+.map-wrap iframe{
+    width:100%;
+    height:300px;
+    border:0;
+}
+
+/* ===================================================
+   FOOTER
+=================================================== */
+
+.footer,
+footer{
+    padding:35px 20px;
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-logo{
+    color:var(--gold);
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.footer p,
+footer p{
+    margin:8px 0;
+    font-size:15px;
+    opacity:.85;
+}
+
+/* ===================================================
+   PAYMENT
+=================================================== */
+
+.payment{
+    padding:50px 18px;
+    text-align:center;
+}
+.payment h2{
+    margin-bottom:20px;
+}
+.fee{
+    font-size:20px;
+    font-weight:700;
+    color:var(--gold);
+    margin-bottom:25px;
+}
+.upi-box{
+    max-width:360px;
+    margin:20px auto;
+    padding:18px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+    font-size:18px;
+    font-weight:600;
+    word-break:break-word;
+}
+
+.qr-section{
+    margin-top:30px;
+}
+
+.qr-code{
+    width:230px;
+    max-width:90%;
+    margin:20px auto;
+    border-radius:20px;
+    display:block;
+    box-shadow:var(--shadow);
+}
+
+.note{
+    margin-top:20px;
+    opacity:.85;
+    font-size:15px;
+    line-height:1.7;
+}
+
+/* ===================================================
+   BOOKING
+=================================================== */
+
+.booking{
+    padding:50px 18px;
+    text-align:center;
+}
+
+.appointment-box{
+    width:100%;
+    max-width:650px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:24px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+}
+
+.appointment-box h2{
+    margin-bottom:25px;
+}
+.date-box{
+    margin-bottom:18px;
+}
+.date-box span{
+    display:block;
+    margin-top:8px;
+    color:var(--gold);
+    font-size:15px;
+}
+
+/* ===================================================
+   FORM
+=================================================== */
+
+.contact-form{
+    padding:50px 18px;
+}
+
+.contact-form form{
+    max-width:650px;
+    margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select,
+.appointment-box input{
+    width:100%;
+    margin-bottom:18px;
+    padding:16px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    font-size:16px;
+    outline:none;
+    transition:.30s;
+}
+
+.contact-form textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus,
+.appointment-box input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 15px rgba(217,164,65,.25);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color:rgba(255,255,255,.65);
+}
+
+.send-btn,
+#bookBtn{
+    width:100%;
+    height:58px;
+    border-radius:18px;
+    background:linear-gradient(
+        135deg,
+        var(--gold),
+        var(--gold-light)
+    );
+
+    color:#222;
+    font-size:18px;
+    font-weight:700;
+}
+
+.send-btn:hover,
+#bookBtn:hover{
+    transform:translateY(-3px);
+}
+
+
+/* ===================================================
+   ADMIN PANEL
+=================================================== */
+
+#adminBox{
+    width:100%;
+    max-width:1100px;
+    margin:40px auto;
+    padding:25px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+}
+
+#adminBox h2,
+#adminBox h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#adminBox input,
+#adminBox textarea,
+#adminBox select{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.08);
+    color:#fff;
+}
+
+#adminBox button{
+    margin:6px;
+}
+
+/* ===================================================
+   BOOKING LIST
+=================================================== */
+
+#bookingList,
+#historyList{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    margin-top:25px;
+}
+
+.booking-card{
+    background:rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:var(--shadow);
+}
+
+.booking-name{
+    font-size:22px;
+    font-weight:700;
+    color:var(--gold);
+}
+
+.booking-date,
+.booking-time{
+    margin-top:8px;
+}
+
+/* ===================================================
+   DASHBOARD
+=================================================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:18px;
+    margin:25px 0;
+}
+.dashboard-card{
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.dashboard-card h3{
+    margin-bottom:10px;
+}
+
+.dashboard-card span{
+    font-size:28px;
+    color:var(--gold);
+    font-weight:bold;
+}
+
+/* ===================================================
+   TOAST
+=================================================== */
+
+.toast{
+    position:fixed;
+    bottom:95px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#222;
+    color:#fff;
+    padding:14px 22px;
+    border-radius:30px;
+    opacity:0;
+    transition:.30s;
+    z-index:999999;
+}
+
+.toast.show{
+    opacity:1;
+}
+
+/* ===================================================
+   LOADING
+=================================================== */
+
+.loading{
+    opacity:.5;
+    pointer-events:none;
+}
+
+.loaded{
+    opacity:1;
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+.profile-pic{
+width:85px;
+height:85px;
+}
+
+h1{
+font-size:24px;
+}
+
+h2{
+font-size:24px;
+}
+
+.services>div{
+font-size:17px;
+padding:16px;
+}
+
+.gallery-grid img{
+height:300px;
+}
+
+.side-menu{
+    width:230px;
+}
+
+.map-btn,
+.book,
+.book-btn,
+.whatsapp-btn{
+    width:100%;
+}
+.map-btn,
+.book,
+.book-btn,
+.whatsapp-btn{
+width:100%;
+}
+
+
+
+
+
+.profile-pic{
+width:75px;
+height:75px;
+}
+
+.gallery-grid img{
+height:240px;
+}
+
+.dashboard-grid{
+grid-template-columns:1fr;
+}
+
+.booking-buttons{
+gap:10px;
+}
+
+.bottom-buttons{
+flex-direction:column;
+}
+
+.bottom-buttons button{
+width:100%;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select{
+font-size:15px;
+}
+}
+
+/* ===================================================
+   END
+=================================================== */
+    

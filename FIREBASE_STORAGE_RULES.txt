@@ -1,0 +1,16 @@
+FIREBASE STORAGE RULES - DO NOT PUBLISH ON SPARK PLAN
+Firebase Storage bucket creation and use requires the Blaze billing plan under current Firebase requirements.
+You selected the Free Spark plan, so do NOT upgrade or publish these rules now.
+Media upload is disabled in this ZIP. Daily Updates supports text-only posts using Firestore.
+If you later explicitly choose Blaze and create a bucket, review and deploy the rules below.
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() { return request.auth != null && request.auth.uid == 'TrEVg9S0rafEvubR8Y8C3QXAuL42'; }
+    match /daily-updates/{fileName=**} {
+      allow read: if true;
+      allow write: if isAdmin() && (request.resource == null || (request.resource.size < 100 * 1024 * 1024 && (request.resource.contentType.matches('image/.*') || request.resource.contentType.matches('video/.*'))));
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Customer Profile</title>
+
+<link rel="stylesheet" href="Style.css">
+
+<script src="customer.js"></script>
+
+</head>
+
+<body>
+
+<div class="customer-page">
+
+<h2>👤 My Profile</h2>
+
+<div class="profile-card">
+
+<img id="profilePhoto"
+src="default-user.png"
+class="customer-photo">
+
+<h3 id="profileName">-</h3>
+
+<p>📱 <span id="profilePhone">-</span></p>
+
+<p>🆔 Booking ID : <b id="profileBookingId">-</b></p>
+
+<p>🧾 Receipt No : <b id="profileReceiptNo">-</b></p>
+
+<p>📅 Booking Date : <b id="profileDate">-</b></p>
+
+<p>🕒 Time : <b id="profileTime">-</b></p>
+
+<p>💰 Total Fees : <b id="profileFees">₹0</b></p>
+
+<p>✅ Paid : <b id="profilePaid">₹0</b></p>
+
+<p>💳 Balance : <b id="profileBalance">₹0</b></p>
+
+</div>
+
+</div>
+
+<script>
+window.onload=function(){
+
+if(typeof loadCustomerProfile==="function"){
+loadCustomerProfile();
+}
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+इस संशोधित पैकेज में किए गए सुधार:
+1. lang.js की अधूरी function closing ठीक की गई।
+2. Script.js में duplicate customerPhoto listener हटाया गया; पहले से मौजूद null-safe photo preview बरकरार है।
+3. Gallery की टूटी PNG filename reference सही की गई।
+4. Daily Updates को Firebase Spark-compatible Firestore text-only mode में बदला गया; composite index वाली query हटाई गई।
+5. Daily Updates में Admin edit/delete विकल्प जोड़े गए।
+6. FIRESTORE_RULES.txt को वर्तमान booking fields और Daily Updates fields के अनुसार अपडेट किया गया।
+7. Firebase Storage media upload UI बंद है क्योंकि Spark plan पर Storage bucket उपलब्ध नहीं है। Blaze में अपग्रेड न करें।
+
+महत्वपूर्ण:
+- Admin Login के लिए Firebase Authentication में अधिकृत Admin खाते का सही password आवश्यक है। इस पैकेज से password reset नहीं होता।
+- Firestore Rules प्रकाशित करने से पहले इस फ़ाइल को पढ़ें और फिर Console में Rules tab में paste/publish करें।
+- Live Firebase/real booking test इस पैकेज से अपने-आप नहीं हो सकता; इसे Developers Playground में चलाकर जाँचना होगा।

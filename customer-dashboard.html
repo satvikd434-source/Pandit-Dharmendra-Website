@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Dashboard</title>
+
+<link rel="stylesheet" href="customer.css">
+
+</head>
+
+<body>
+
+<div class="customer-dashboard">
+
+<div class="customer-header">
+
+<img id="customerPhoto" src="default-user.png" alt="Customer">
+
+<h2 id="customerName">Welcome</h2>
+
+<p id="customerPhoneText"></p>
+
+</div>
+
+<div class="customer-card">
+
+<h3>📅 Next Booking</h3>
+
+<div class="customer-row">
+<span>Date & Time</span>
+<b id="bookingDate">-</b>
+</div>
+
+<div class="customer-row">
+<span>Status</span>
+<b id="bookingStatus">-</b>
+</div>
+
+<div class="customer-row">
+    <span>Booking ID</span>
+    <b id="bookingIdText">-</b>
+</div>
+
+<div class="customer-row">
+    <span>Receipt No</span>
+    <b id="receiptNoText">-</b>
+</div>
+
+<div class="customer-row">
+<span>Total Fees</span>
+<b id="totalFees">₹0</b>
+</div>
+
+<div class="customer-row">
+<span>Paid</span>
+<b id="paidAmount">₹0</b>
+</div>
+
+<div class="customer-row">
+<span>Balance</span>
+<b id="balanceAmount">₹0</b>
+</div>
+
+</div>
+
+<div class="customer-grid">
+
+<button onclick="openMyBookings()">
+📖
+<span>My Bookings</span>
+</button>
+
+<button onclick="openReceipts()">
+🧾
+<span>Receipts</span>
+</button>
+
+<button onclick="paymentHistory()">
+💳
+<span>Payments</span>
+</button>
+
+<button onclick="openProfile()">
+👤
+<span>Profile</span>
+</button>
+
+<button onclick="rescheduleBooking()">
+📅
+<span>Reschedule</span>
+</button>
+
+<button onclick="cancelRequest()">
+❌
+<span>Cancel</span>
+</button>
+
+<button onclick="openWhatsapp()">
+💬
+<span>WhatsApp</span>
+</button>
+
+<button onclick="logoutCustomer()">
+🚪
+<span>Logout</span>
+</button>
+
+</div>
+
+</div>
+
+<script src="customer.js"></script>
+
+</body>
+
+</html>
