@@ -1406,5 +1406,47 @@ Login
 </div>
 <script src="translations.js"></script>
 <script src="lang.js"></script>
+
+<!-- AI DIVINE CHAT: FAQ fallback + optional secure backend -->
+<style>
+#divineChatFab{position:fixed;right:18px;bottom:86px;z-index:9998;border:0;border-radius:28px;padding:13px 18px;background:#176b45;color:#fff;font-weight:700;box-shadow:0 4px 18px #0003}
+#divineChatPanel{display:none;position:fixed;right:14px;bottom:145px;width:min(360px,calc(100vw - 28px));height:460px;max-height:65vh;background:#fff;color:#241b16;border:1px solid #c9a45c;border-radius:18px;z-index:9999;box-shadow:0 8px 30px #0004;overflow:hidden;font-family:Arial,sans-serif}
+#divineChatHead{background:#5b321f;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
+#divineChatMsgs{height:calc(100% - 120px);overflow:auto;padding:12px;background:#fffaf1}
+.dc-msg{padding:9px 11px;margin:7px 0;border-radius:12px;max-width:90%;white-space:pre-wrap;font-size:14px;line-height:1.4}
+.dc-bot{background:#f0e5d4;margin-right:auto}.dc-user{background:#e0f2e8;margin-left:auto}
+#divineChatForm{display:flex;gap:6px;padding:9px;border-top:1px solid #eee}
+#divineChatInput{min-width:0;flex:1;padding:10px;border:1px solid #c9b99e;border-radius:10px}
+#divineChatForm button{border:0;border-radius:10px;background:#176b45;color:#fff;padding:0 14px}
+</style>
+<button id="divineChatFab" type="button">💬 AI Chat</button>
+<section id="divineChatPanel" aria-label="AI Divine Chat">
+ <div id="divineChatHead"><strong>🙏 Pandit Ji Assistant</strong><button id="divineChatClose" type="button" style="background:none;color:white;border:0;font-size:20px">×</button></div>
+ <div id="divineChatMsgs"><div class="dc-msg dc-bot">नमस्ते! पूजा, वास्तु और ज्योतिष से जुड़े सामान्य प्रश्न पूछें। व्यक्तिगत कुंडली विश्लेषण के लिए पंडित जी से संपर्क करें।</div></div>
+ <form id="divineChatForm"><input id="divineChatInput" maxlength="600" placeholder="अपना सवाल लिखें..." autocomplete="off" required><button type="submit">भेजें</button></form>
+</section>
+<script>
+(()=> {
+ const panel=document.getElementById('divineChatPanel'), fab=document.getElementById('divineChatFab'), msgs=document.getElementById('divineChatMsgs');
+ const API_URL='https://pandit-ji-ai-chat.satvikd434.workers.dev/'; // After deploying Worker, set its HTTPS /chat URL here. Keep secret keys ONLY in Worker environment variables.
+ const add=(t,cls)=>{const d=document.createElement('div');d.className='dc-msg '+cls;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;};
+ fab.onclick=()=>panel.style.display='block';document.getElementById('divineChatClose').onclick=()=>panel.style.display='none';
+ const faq=(q)=>{
+  const s=q.toLowerCase();
+  if(/booking|बुक|appointment|अपॉइंट/.test(s)) return 'पूजा बुकिंग के लिए WhatsApp पर संदेश भेजें: https://wa.me/917385540787 । कृपया पूजा का नाम, स्थान और पसंदीदा तारीख बताएं।';
+  if(/vastu|वास्तु|दिशा|मुख्य द्वार|kitchen|रसोई/.test(s)) return 'वास्तु में दिशा का विचार भवन की बनावट, प्रवेश, उपयोग और माप के साथ किया जाता है। सही सलाह के लिए फ्लोर प्लान और दिशा-कम्पास के साथ पंडित जी से परामर्श लें।';
+  if(/puja|पूजा|रुद्राभिषेक|गृह प्रवेश|ग्रह प्रवेश/.test(s)) return 'सामान्य पूजा ₹2,100 से, रुद्राभिषेक ₹2,500 से और गृह प्रवेश ₹2,500 से शुरू होता है। अंतिम दक्षिणा पूजा-विधि और सामग्री के अनुसार तय होगी। बुकिंग: https://wa.me/917385540787';
+  if(/kundli|कुंडली|ज्योतिष|rashifal|राशि/.test(s)) return 'ज्योतिषीय परामर्श के लिए पंडित जी से सीधे बात करें। यह चैट स्वचालित कुंडली नहीं बनाती और न ही निश्चित भविष्यवाणी करती है। WhatsApp: https://wa.me/917385540787';
+  if(/namaste|नमस्ते|hello|hi\b/.test(s)) return 'नमस्ते! मैं पूजा, वास्तु, ज्योतिष और बुकिंग की सामान्य जानकारी में सहायता कर सकता हूँ।';
+  return 'इस प्रश्न का सटीक उत्तर देने के लिए पंडित जी से संपर्क करें: https://wa.me/917385540787 । यह अभी FAQ सहायता मोड है; AI मॉडल से जुड़ने के लिए सुरक्षित Backend सेटअप आवश्यक है।';
+ };
+ document.getElementById('divineChatForm').addEventListener('submit',async e=>{
+  e.preventDefault();const input=document.getElementById('divineChatInput'),q=input.value.trim();if(!q)return;input.value='';add(q,'dc-user');
+  if(API_URL){try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});if(!r.ok)throw Error('service');const d=await r.json();add(d.reply||'अभी जवाब उपलब्ध नहीं है।','dc-bot');return;}catch(_){add('AI सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।','dc-bot');return;}}
+  add(faq(q),'dc-bot');
+ });
+})();
+</script>
+
 </body>
 </html>
