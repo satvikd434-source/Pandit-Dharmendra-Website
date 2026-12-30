@@ -1,0 +1,33 @@
+// Cloudflare Worker backend for AI Divine Chat
+// Deploy as a Worker and bind Workers AI as `AI` in Settings > Bindings.
+// Set ALLOWED_ORIGIN to https://satvikd434-source.github.io
+// Free usage is quota-limited; requests stop when quota is exhausted.
+export default {
+ async fetch(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = env.ALLOWED_ORIGIN || "https://satvikd434-source.github.io";
+  const cors = {
+   "Access-Control-Allow-Origin": origin === allowed ? allowed : "null",
+   "Access-Control-Allow-Methods": "POST, OPTIONS",
+   "Access-Control-Allow-Headers": "Content-Type",
+   "Vary": "Origin"
+  };
+  if (request.method === "OPTIONS") return new Response(null,{headers:cors});
+  if (origin !== allowed) return new Response("Forbidden",{status:403,headers:cors});
+  if (request.method !== "POST") return new Response("Method not allowed",{status:405,headers:cors});
+  try {
+   const body = await request.json();
+   const message = String(body.message || "").trim().slice(0,600);
+   if (!message) return Response.json({error:"Message required"},{status:400,headers:cors});
+   const system = "You are a careful Hindi-English assistant for Vastu Shastra & Astrology Services, Pandit Dharmendra Dwivedi, India. Help with general Vastu, puja information and general astrology education. Never claim certainty, diagnose illness, guarantee outcomes, or generate personal kundli/horoscope reports. For personal consultation or booking direct to WhatsApp +91 7385540787 (https://wa.me/917385540787). Puja starting prices: general puja INR 2100, Rudrabhishek INR 2500, Griha Pravesh INR 2500; final price depends on requirements. Answer in the language of the user. Keep replies concise.";
+   const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+    messages:[{role:"system",content:system},{role:"user",content:message}],
+    max_tokens:450
+   });
+   const reply = result?.response || result?.output?.[0]?.content?.[0]?.text || "अभी जवाब उपलब्ध नहीं है।";
+   return Response.json({reply},{headers:cors});
+  } catch (e) {
+   return Response.json({error:"AI service temporarily unavailable"},{status:503,headers:cors});
+  }
+ }
+};

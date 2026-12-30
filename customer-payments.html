@@ -28,7 +28,7 @@ src="IMG-20260207-WA0001 (1).jpg" class="payment-qr">
 <label>UPI ID</label>
 
 <div class="upi-box">
-<input type="text" id="upiId" value="yourupi@okaxis" readonly>
+<input type="text" id="upiId" value="dwivedi.dharmendra471@axl" readonly>
 <button type="button" onclick="copyUPI()">📋 Copy</button>
 </div>
 
@@ -53,6 +53,8 @@ src="IMG-20260207-WA0001 (1).jpg" class="payment-qr">
 
 <label>Amount</label>
 <input type="number" id="paymentAmount" readonly>
+<button type="button" class="submit-payment-btn" id="payNowBtn" onclick="payNowUPI()">💳 Pay with UPI App</button>
+<p class="payment-note">UPI app mein payment complete karne ke baad UTR aur screenshot submit karein. Payment automatic verify nahi hota; Admin approval ke baad status update hoga.</p>
 
 <label>Transaction ID (UTR)</label>
 <input type="text" id="transactionId" placeholder="Enter UTR">
@@ -81,5 +83,5 @@ window.onload = function(){
 };
 </script>
 
-</body>
+<script>\nfunction payNowUPI(){\n const upi=document.getElementById("upiId")?.value?.trim();\n const amount=Number(document.getElementById("paymentAmount")?.value||0);\n if(!upi || !amount){alert("Valid booking balance is not available. Please contact Pandit ji.");return;}\n const name="Vastu Shastra & Astrology Services";\n const url="upi://pay?pa="+encodeURIComponent(upi)+"&pn="+encodeURIComponent(name)+"&am="+encodeURIComponent(amount.toFixed(2))+"&cu=INR&tn="+encodeURIComponent("Puja booking payment");\n window.location.href=url;\n}\n</script>\n</body>
 </html>

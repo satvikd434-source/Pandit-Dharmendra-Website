@@ -1,0 +1,29 @@
+AI DIVINE CHAT + PAYMENT UPDATE
+================================
+
+Website files:
+- index.html / Index.html: chat widget added (FAQ fallback works without API).
+- customer-payments.html: UPI Pay button added.
+- customer.js: clipboard fallback improved.
+
+UPI:
+- UPI ID: dwivedi.dharmendra471@axl
+- UPI Pay opens the installed UPI app using a UPI deep link.
+- Payment is NOT auto-verified. Customer must submit UTR/screenshot; Admin must approve.
+- Test on a phone with a UPI app. No live payment was made during build.
+
+AI CHAT:
+- Chat widget works in FAQ fallback mode without any key.
+- For real generative AI, deploy cloudflare-worker.js as a Cloudflare Worker.
+- In Cloudflare, bind Workers AI with binding name `AI`.
+- Add variable ALLOWED_ORIGIN = https://satvikd434-source.github.io
+- Worker AI free quota is limited; it is not unlimited.
+- After deployment, copy Worker HTTPS URL and set API_URL in index.html to that URL.
+- Never put API tokens or secret keys in index.html or Script.js.
+- This worker does not create Kundli/horoscope reports.
+
+IMPORTANT:
+- No Firestore changes made.
+- Customer data still uses the current browser/localStorage approach and is not synced securely across devices.
+- Real AI API backend cannot be live until the Worker is deployed and the endpoint URL is configured.
+- Validate the site after uploading to GitHub Pages.

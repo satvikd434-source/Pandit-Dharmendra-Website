@@ -1,38 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Customer Login</title>
+<title>Customer Login | Pandit Dharmendra Dwivedi</title>
 <link rel="stylesheet" href="customer.css">
+<style>
+.otp-note{font-size:13px;color:#666;line-height:1.5;margin:12px 0}.otp-row{display:flex;gap:10px;align-items:center}.otp-row input{min-width:0;flex:1}.otp-action{width:100%;margin-top:12px}.otp-action:disabled{opacity:.55;cursor:not-allowed}#otpSection{display:none;margin-top:14px}#otpStatus{font-size:14px;margin:10px 0;color:#5a1d14;min-height:20px}
+</style>
 </head>
 <body>
-<div class="login-container">
-<div class="login-card">
-<img src="file_000000001dcc71f8a65b2157f5fe114b.png" class="logo">
-<h2>Customer Login</h2>
-<p>
-Pandit Dharmendra Dwivedi
-</p>
-
-<input type="tel" id="customerPhone" placeholder="📱 Mobile Number">
-<input
-type="text"
-id="customerBooking"
-placeholder="🧾 Booking ID / Receipt No.">
-<button onclick="customerLogin()">
-🔐 Login
-</button>
-<a href="index.html" class="homeBtn">
-🏠 Back To Home
-</a>
+<div class="login-container"><div class="login-card">
+<img src="file_000000001dcc71f8a65b2157f5fe114b.png" class="logo" alt="Logo">
+<h2>Customer Login</h2><p>Pandit Dharmendra Dwivedi</p>
+<input type="tel" id="customerPhone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="📱 10-digit Mobile Number">
+<div id="recaptcha-container"></div>
+<button type="button" id="sendOtpBtn" class="otp-action" onclick="sendCustomerOtp()">📩 Send OTP</button>
+<div id="otpSection">
+<input type="text" id="customerOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="🔐 Enter 6-digit OTP">
+<button type="button" id="verifyOtpBtn" class="otp-action" onclick="verifyCustomerOtp()">✅ Verify OTP & Login</button>
 </div>
-</div>
-
-
+<div id="otpStatus" role="status" aria-live="polite"></div>
+<p class="otp-note">OTP आपके मोबाइल नंबर पर SMS से आएगा। SMS शुल्क/सीमाएँ आपके Firebase और मोबाइल ऑपरेटर पर निर्भर हो सकती हैं।</p>
+<a href="Index.html" class="homeBtn">🏠 Back To Home</a>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script>
+const customerFirebaseConfig={apiKey:"AIzaSyDFUjiTXqwGPD-Y3NYcbl7VAlQ6aXusYPI",authDomain:"pandit-dharmendra-website.firebaseapp.com",projectId:"pandit-dharmendra-website",storageBucket:"pandit-dharmendra-website.firebasestorage.app",messagingSenderId:"1067988447345",appId:"1:1067988447345:web:53732bf0333024858aebd0"};
+if(!firebase.apps.length) firebase.initializeApp(customerFirebaseConfig);
+const customerAuth=firebase.auth();
+let customerConfirmation=null, customerRecaptcha=null;
+function customerPhoneE164(){const raw=document.getElementById('customerPhone').value.replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(raw)) throw new Error('कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।');return '+91'+raw;}
+function customerStatus(msg,isError=false){const el=document.getElementById('otpStatus');el.textContent=msg;el.style.color=isError?'#b00020':'#5a1d14';}
+function resetCustomerCaptcha(){if(customerRecaptcha){try{customerRecaptcha.clear();}catch(e){}}customerRecaptcha=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'});return customerRecaptcha.render();}
+async function sendCustomerOtp(){const btn=document.getElementById('sendOtpBtn');btn.disabled=true;try{const phone=customerPhoneE164();await resetCustomerCaptcha();customerConfirmation=await customerAuth.signInWithPhoneNumber(phone,customerRecaptcha);document.getElementById('otpSection').style.display='block';document.getElementById('customerPhone').readOnly=true;customerStatus('OTP भेज दिया गया है। SMS में आया 6 अंकों का OTP दर्ज करें।');}catch(e){console.error(e);customerStatus(e.message||'OTP भेजने में समस्या हुई। Firebase Phone provider और Authorized domains जाँचें।',true);if(customerRecaptcha){try{customerRecaptcha.clear();}catch(_){}customerRecaptcha=null;}}finally{btn.disabled=false;}}
+async function verifyCustomerOtp(){const btn=document.getElementById('verifyOtpBtn');btn.disabled=true;try{if(!customerConfirmation)throw new Error('पहले Send OTP दबाएँ।');const code=document.getElementById('customerOtp').value.trim();if(!/^\d{6}$/.test(code))throw new Error('6 अंकों का सही OTP दर्ज करें।');const result=await customerConfirmation.confirm(code);const phone10=(result.user.phoneNumber||'').replace(/\D/g,'').slice(-10);let all=[];for(const key of ['appointments','historyAppointments']){try{all=all.concat(JSON.parse(localStorage.getItem(key)||'[]'));}catch(_){}}
+const matches=all.filter(x=>String(x.phone||'').replace(/\D/g,'').slice(-10)===phone10).sort((a,b)=>new Date((b.date||'')+' '+(b.time||''))-new Date((a.date||'')+' '+(a.time||'')));
+const customer=matches[0]||{name:'Customer',phone:phone10};localStorage.setItem('customerSession',JSON.stringify({...customer,phone:phone10,verifiedPhone:result.user.phoneNumber,phoneVerified:true,authUid:result.user.uid}));customerStatus('मोबाइल नंबर सत्यापित। लॉगिन हो रहा है…');window.location.href='customer-dashboard.html';
+}catch(e){console.error(e);customerStatus(e.message||'OTP सत्यापन असफल। दोबारा प्रयास करें।',true);}finally{btn.disabled=false;}}
+</script>
 <script src="customer.js"></script>
-</body>
-</html>
+</body></html>

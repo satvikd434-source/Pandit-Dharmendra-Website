@@ -509,9 +509,11 @@ function copyUPI(){
 
     let upi = document.getElementById("upiId").value;
 
-    navigator.clipboard.writeText(upi);
-
-    alert("✅ UPI ID Copied");
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(upi).then(()=>alert("✅ UPI ID Copied")).catch(()=>prompt("Copy UPI ID:",upi));
+    } else {
+        prompt("Copy UPI ID:",upi);
+    }
 }
 
 

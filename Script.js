@@ -1917,7 +1917,7 @@ color:#666;">
 </div>
 <div style=" margin-top:6px; font-size:14px;
 color:#888;">
-☎ 7385540787
+☎ 9004647791
 &nbsp;&nbsp;|&nbsp;&nbsp;
 📧 vastuastrologyservices@gmail.com
 </div>
@@ -2252,7 +2252,7 @@ Customer Copy
 Generated on:
 ${new Date().toLocaleString()}
 <br><br>
-☎ 7385540787
+☎ 9004647791
 <br>
 📧 vastuastrologyservices@gmail.com
 </center>
@@ -2803,7 +2803,7 @@ String(c.paymentStatus).toLowerCase()=="paid"
 </div>
 <div class="action-buttons">
 <button class="call-btn"
-onclick="window.location.href='tel:${c.phone || ''}'">
+onclick="window.open('tel:${c.phone || ""}')">
 <span>📞</span>
 <span>Call</span>
 </button>
@@ -3288,7 +3288,7 @@ function openPaymentHistory(){
         </button>
 
         <button class="call-btn"
-        onclick="window.location.href='tel:${x.phone || ''}'">
+        onclick="window.open('tel:${x.phone}')">
         📞 Call
         </button>
 
