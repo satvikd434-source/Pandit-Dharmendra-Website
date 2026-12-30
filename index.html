@@ -470,11 +470,10 @@ data-elfsight-app-lazy>
 <div class="payment-container">
 
 <h2><span class="pay-icon">💳</span>
-Kundli Consultation</h2>
+पूजा एवं धार्मिक अनुष्ठान</h2>
 
 <p class="fee">
-कुंडली परामर्श शुल्क
-<span>₹1101</span>
+वास्तु पूजा एवं अन्य धार्मिक अनुष्ठानों का शुल्क पूजा के प्रकार, स्थान, आवश्यक सामग्री एवं विधि के अनुसार निर्धारित किया जाता है।
 </p>
 
 <div class="upi-card">
@@ -493,13 +492,17 @@ dwivedi.dharmendra471@axl
 
 </div>
 
-<button
-class="pay-btn"
-onclick="window.location.href='upi://pay?pa=dwivedi.dharmendra471@axl&pn=Pandit%20Dharmendra%20Dwivedi&am=1101&cu=INR'">
-
-💳 Pay ₹1101
-
-</button>
+<div class="upi-app-options">
+<h3>📲 अपना UPI App चुनें</h3>
+<div class="upi-app-grid">
+<button type="button" class="upi-app-btn" onclick="payWithUPIApp('phonepe')">🟣 PhonePe</button>
+<button type="button" class="upi-app-btn" onclick="payWithUPIApp('gpay')">🔵 Google Pay</button>
+<button type="button" class="upi-app-btn" onclick="payWithUPIApp('paytm')">🔷 Paytm</button>
+<button type="button" class="upi-app-btn" onclick="payWithUPIApp('bhim')">🇮🇳 BHIM UPI</button>
+<button type="button" class="upi-app-btn upi-app-other" onclick="payWithUPIApp('other')">📱 Other UPI Apps</button>
+</div>
+<p class="upi-app-note">अगर चुना हुआ ऐप आपके फोन में नहीं है, तो Other UPI Apps चुनें या नीचे QR Code स्कैन करें।</p>
+</div>
 
 <div class="qr-card">
 
@@ -617,7 +620,7 @@ class="floating-wa">
 💳 Consultation Fees?
 </div>
 <div class="faq-answer">
-कुंडली परामर्श शुल्क ₹1101
+कुंडली परामर्श एवं धार्मिक अनुष्ठानों का शुल्क आवश्यकता, सेवा के प्रकार एवं स्थान के अनुसार निर्धारित किया जाता है।
 </div>
 </div>
 
@@ -1419,9 +1422,9 @@ Login
 #divineChatInput{min-width:0;flex:1;padding:10px;border:1px solid #c9b99e;border-radius:10px}
 #divineChatForm button{border:0;border-radius:10px;background:#176b45;color:#fff;padding:0 14px}
 </style>
-<button id="divineChatFab" type="button">💬 AI Chat</button>
-<section id="divineChatPanel" aria-label="AI Divine Chat">
- <div id="divineChatHead"><strong>🙏 Pandit Ji Assistant</strong><button id="divineChatClose" type="button" style="background:none;color:white;border:0;font-size:20px">×</button></div>
+<button id="divineChatFab" type="button">💬 पंडित जी चैट</button>
+<section id="divineChatPanel" aria-label="पंडित जी चैट">
+ <div id="divineChatHead"><strong>🙏 पंडित जी चैट</strong><button id="divineChatClose" type="button" style="background:none;color:white;border:0;font-size:20px">×</button></div>
  <div id="divineChatMsgs"><div class="dc-msg dc-bot">नमस्ते! पूजा, वास्तु और ज्योतिष से जुड़े सामान्य प्रश्न पूछें। व्यक्तिगत कुंडली विश्लेषण के लिए पंडित जी से संपर्क करें।</div></div>
  <form id="divineChatForm"><input id="divineChatInput" maxlength="600" placeholder="अपना सवाल लिखें..." autocomplete="off" required><button type="submit">भेजें</button></form>
 </section>
@@ -1435,7 +1438,7 @@ Login
   const s=q.toLowerCase();
   if(/booking|बुक|appointment|अपॉइंट/.test(s)) return 'पूजा बुकिंग के लिए WhatsApp पर संदेश भेजें: https://wa.me/917385540787 । कृपया पूजा का नाम, स्थान और पसंदीदा तारीख बताएं।';
   if(/vastu|वास्तु|दिशा|मुख्य द्वार|kitchen|रसोई/.test(s)) return 'वास्तु में दिशा का विचार भवन की बनावट, प्रवेश, उपयोग और माप के साथ किया जाता है। सही सलाह के लिए फ्लोर प्लान और दिशा-कम्पास के साथ पंडित जी से परामर्श लें।';
-  if(/puja|पूजा|रुद्राभिषेक|गृह प्रवेश|ग्रह प्रवेश/.test(s)) return 'सामान्य पूजा ₹2,100 से, रुद्राभिषेक ₹2,500 से और गृह प्रवेश ₹2,500 से शुरू होता है। अंतिम दक्षिणा पूजा-विधि और सामग्री के अनुसार तय होगी। बुकिंग: https://wa.me/917385540787';
+  if(/puja|पूजा|रुद्राभिषेक|गृह प्रवेश|ग्रह प्रवेश|शुल्क|कीमत|दक्षिणा/.test(s)) return 'वास्तु पूजा एवं अन्य धार्मिक अनुष्ठानों का शुल्क पूजा के प्रकार, स्थान, आवश्यक सामग्री एवं विधि के अनुसार निर्धारित किया जाता है। उचित जानकारी और बुकिंग के लिए पंडित जी से WhatsApp पर संपर्क करें: https://wa.me/917385540787';
   if(/kundli|कुंडली|ज्योतिष|rashifal|राशि/.test(s)) return 'ज्योतिषीय परामर्श के लिए पंडित जी से सीधे बात करें। यह चैट स्वचालित कुंडली नहीं बनाती और न ही निश्चित भविष्यवाणी करती है। WhatsApp: https://wa.me/917385540787';
   if(/namaste|नमस्ते|hello|hi\b/.test(s)) return 'नमस्ते! मैं पूजा, वास्तु, ज्योतिष और बुकिंग की सामान्य जानकारी में सहायता कर सकता हूँ।';
   return 'इस प्रश्न का सटीक उत्तर देने के लिए पंडित जी से संपर्क करें: https://wa.me/917385540787 । यह अभी FAQ सहायता मोड है; AI मॉडल से जुड़ने के लिए सुरक्षित Backend सेटअप आवश्यक है।';
@@ -1446,6 +1449,29 @@ Login
   add(faq(q),'dc-bot');
  });
 })();
+</script>
+
+
+<script>
+function payWithUPIApp(app){
+  const pa='dwivedi.dharmendra471@axl';
+  const pn='Pandit Dharmendra Dwivedi';
+  const tn='Puja or consultation payment';
+  const upi='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&cu=INR&tn='+encodeURIComponent(tn);
+  const packages={
+    phonepe:'com.phonepe.app',
+    gpay:'com.google.android.apps.nbu.paisa.user',
+    paytm:'net.one97.paytm',
+    bhim:'in.org.npci.upiapp'
+  };
+  if(app==='other'){
+    window.location.href=upi;
+    return;
+  }
+  const pkg=packages[app];
+  if(!pkg){window.location.href=upi;return;}
+  window.location.href='intent://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&cu=INR&tn='+encodeURIComponent(tn)+'#Intent;scheme=upi;package='+pkg+';end';
+}
 </script>
 
 </body>
