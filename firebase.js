@@ -57,6 +57,16 @@
       const clean = { ...item };
       const cloudId = clean._cloudId;
       delete clean._cloudId;
+      // Link only newly created bookings to the currently authenticated Google customer.
+      // Never link old records by phone number or modify an existing cloud booking here.
+      if (key === "appointments" && !cloudId && auth.currentUser) {
+        let customerSession = null;
+        try { customerSession = JSON.parse(localStorage.getItem("customerSession") || "null"); } catch (_) {}
+        if (customerSession && customerSession.authUid === auth.currentUser.uid) {
+          clean.customerUid = auth.currentUser.uid;
+          clean.customerEmail = String(auth.currentUser.email || customerSession.email || "");
+        }
+      }
       if (cloudId) {
         if (!admin) continue;
         batch.set(db.collection(key).doc(cloudId), clean, { merge: true }); count++;
@@ -95,6 +105,23 @@
     });
   };
   window.firebaseWaitForPendingSaves = async () => pendingCloudSave;
+  window.firebaseSaveCustomerProfile = async (profile) => {
+    const user = await window.firebaseWaitForAuth();
+    if (!user || !profile || profile.authUid !== user.uid) throw new Error("Customer authentication required");
+    const safeProfile = {
+      uid: user.uid,
+      name: String(profile.name || user.displayName || "Customer"),
+      email: String(user.email || profile.email || ""),
+      phone: String(profile.phone || ""),
+      photo: String(profile.photo || user.photoURL || ""),
+      provider: "google",
+      emailVerified: !!user.emailVerified,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await db.collection("customers").doc(user.uid).set(safeProfile, { merge: true });
+    return safeProfile;
+  };
+
   window.firebaseGetCustomerBookings = async () => {
     const user = auth.currentUser;
     if (!user) throw new Error("Customer login required");
