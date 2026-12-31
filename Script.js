@@ -618,7 +618,7 @@ list[index].paid ?
 );
 }
 
-function bookAppointment(){
+async function bookAppointment(){
 
 let editingBooking = localStorage.getItem("editingBooking");
 let btn = document.getElementById("bookBtn");
@@ -725,7 +725,12 @@ btn.disabled=false;
 return;
 }
 
+const signedCustomer = JSON.parse(localStorage.getItem("customerSession") || "null");
+const firebaseUser = window.firebaseWaitForAuth ? await window.firebaseWaitForAuth() : (window.firebaseAuth && window.firebaseAuth.currentUser);
+const customerUid = signedCustomer && firebaseUser && signedCustomer.authUid === firebaseUser.uid && String(signedCustomer.phone).replace(/\D/g, "") === String(phone.value).replace(/\D/g, "") ? firebaseUser.uid : "";
 let booking = saveBooking({
+    customerUid,
+    customerEmail: customerUid ? (signedCustomer.email || "") : "",
     name:name.value,
     phone:phone.value,
     service:service.value,
@@ -737,6 +742,14 @@ let booking = saveBooking({
     amount:0,
     paid:false
 });
+
+try {
+    if (window.firebaseWaitForPendingSaves) await window.firebaseWaitForPendingSaves();
+} catch (cloudError) {
+    console.error("Booking cloud save failed", cloudError);
+    alert("बुकिंग इस डिवाइस पर सेव हुई, लेकिन Firebase में नहीं पहुँची। कृपया Admin से संपर्क करें; इसे सफल ऑनलाइन बुकिंग न मानें।");
+    btn.innerHTML="📞 Confirm Booking"; btn.disabled=false; return;
+}
 
 renderBookings();
 renderHistory();
