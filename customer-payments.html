@@ -1,87 +1,48 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Payments</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Payments | Pandit Dharmendra Dwivedi</title>
 <link rel="stylesheet" href="Style.css">
-<script src="customer.js"></script>
-
-</head>
-
-<body>
-
+<style>
+.payment-app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.payment-app-grid button{border:1px solid #d6a642;border-radius:10px;padding:12px 8px;background:#fff;color:#34251e;font-weight:700;cursor:pointer}.payment-note{line-height:1.5}.payment-app-grid button:last-child{grid-column:1/-1}@media(max-width:420px){.payment-app-grid{grid-template-columns:1fr}.payment-app-grid button:last-child{grid-column:auto}}
+</style>
+</head><body>
 <div class="customer-page">
-
 <h2>💳 Payment History</h2>
-
-<form id="paymentForm" class="payment-box">
-
+<form id="paymentForm" class="payment-box" onsubmit="return false;">
 <h3>💳 Pay Online</h3>
-
-<img
-src="IMG-20260207-WA0001 (1).jpg" class="payment-qr">
-
-<label>UPI ID</label>
-
-<div class="upi-box">
-<input type="text" id="upiId" value="dwivedi.dharmendra471@axl" readonly>
-<button type="button" onclick="copyUPI()">📋 Copy</button>
+<img src="IMG-20260207-WA0001 (1).jpg" class="payment-qr" alt="UPI QR Code">
+<label>UPI ID</label><div class="upi-box"><input type="text" id="upiId" value="dwivedi.dharmendra471@axl" readonly><button type="button" onclick="copyUPI()">📋 Copy</button></div>
+<div class="payment-summary"><div class="summary-row"><span>💰 Total Fees</span><strong id="totalFees">₹0</strong></div><div class="summary-row"><span>✅ Partial Paid</span><strong id="partialPaid">₹0</strong></div><div class="summary-row balance"><span>💳 Balance</span><strong id="balanceAmount">₹0</strong></div></div>
+<label>Amount</label><input type="number" id="paymentAmount" readonly>
+<p><strong>अपना UPI App चुनें</strong></p>
+<div class="payment-app-grid">
+<button type="button" onclick="payNowUPI('phonepe')">🟣 PhonePe</button>
+<button type="button" onclick="payNowUPI('gpay')">🔵 Google Pay</button>
+<button type="button" onclick="payNowUPI('paytm')">🔷 Paytm</button>
+<button type="button" onclick="payNowUPI('bhim')">🇮🇳 BHIM UPI</button>
+<button type="button" onclick="payNowUPI('other')">📱 Other UPI Apps</button>
 </div>
-
-<div class="payment-summary">
-
-    <div class="summary-row">
-        <span>💰 Total Fees</span>
-        <strong id="totalFees">₹0</strong>
-    </div>
-
-    <div class="summary-row">
-        <span>✅ Partial Paid</span>
-        <strong id="partialPaid">₹0</strong>
-    </div>
-
-    <div class="summary-row balance">
-        <span>💳 Balance</span>
-        <strong id="balanceAmount">₹0</strong>
-    </div>
-
+<p class="payment-note">भुगतान के बाद UTR और स्क्रीनशॉट जमा करें। भुगतान अपने-आप सत्यापित नहीं होता; Admin की मंजूरी के बाद स्थिति अपडेट होगी।</p>
+<label>Transaction ID (UTR)</label><input type="text" id="transactionId" placeholder="Enter UTR">
+<label>Payment Screenshot</label><input type="file" id="paymentScreenshot" accept="image/*">
+<button type="button" class="submit-payment-btn" onclick="submitPayment()">✅ Submit Payment</button>
+</form><div id="paymentList"></div>
 </div>
-
-<label>Amount</label>
-<input type="number" id="paymentAmount" readonly>
-<button type="button" class="submit-payment-btn" id="payNowBtn" onclick="payNowUPI()">💳 Pay with UPI App</button>
-<p class="payment-note">UPI app mein payment complete karne ke baad UTR aur screenshot submit karein. Payment automatic verify nahi hota; Admin approval ke baad status update hoga.</p>
-
-<label>Transaction ID (UTR)</label>
-<input type="text" id="transactionId" placeholder="Enter UTR">
-
-<label>Payment Screenshot</label>
-<input type="file" id="paymentScreenshot" accept="image/*">
-
-<button type="button" class="submit-payment-btn"
-onclick="submitPayment()">
-✅ Submit Payment
-</button>
-
-</form>
-
-<div id="paymentList"></div>
-
-</div>
-
+<script src="customer.js"></script>
 <script>
-window.onload = function(){
-
-    if(typeof loadCustomerPayments==="function"){
-        loadCustomerPayments();
-    }
-
-};
+function payNowUPI(app){
+ const upi=document.getElementById('upiId')?.value?.trim();
+ const amount=Number(document.getElementById('paymentAmount')?.value||0);
+ if(!upi || !Number.isFinite(amount) || amount<=0){alert('Valid booking balance is not available. Please contact Pandit ji.');return;}
+ const name='Pandit Dharmendra Dwivedi';
+ const params='pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(name)+'&am='+encodeURIComponent(amount.toFixed(2))+'&cu=INR&tn='+encodeURIComponent('Puja booking payment');
+ const packages={phonepe:'com.phonepe.app',gpay:'com.google.android.apps.nbu.paisa.user',paytm:'net.one97.paytm',bhim:'in.org.npci.upiapp'};
+ if(app && app!=='other' && packages[app]) location.href='intent://pay?'+params+'#Intent;scheme=upi;package='+packages[app]+';end';
+ else location.href='upi://pay?'+params;
+}
+function copyUPI(){const field=document.getElementById('upiId');if(!field)return; if(navigator.clipboard?.writeText){navigator.clipboard.writeText(field.value).then(()=>alert('UPI ID copied')).catch(()=>{field.select();document.execCommand('copy');alert('UPI ID copied');});}else{field.select();document.execCommand('copy');alert('UPI ID copied');}}
+window.addEventListener('DOMContentLoaded',()=>{if(typeof loadCustomerPayments==='function')loadCustomerPayments();});
 </script>
-
-<script>\nfunction payNowUPI(){\n const upi=document.getElementById("upiId")?.value?.trim();\n const amount=Number(document.getElementById("paymentAmount")?.value||0);\n if(!upi || !amount){alert("Valid booking balance is not available. Please contact Pandit ji.");return;}\n const name="Vastu Shastra & Astrology Services";\n const url="upi://pay?pa="+encodeURIComponent(upi)+"&pn="+encodeURIComponent(name)+"&am="+encodeURIComponent(amount.toFixed(2))+"&cu=INR&tn="+encodeURIComponent("Puja booking payment");\n window.location.href=url;\n}\n</script>\n</body>
-</html>
+</body></html>

@@ -628,6 +628,7 @@ let date = document.getElementById("bookDate");
 let time = document.getElementById("bookTime");
 let service = document.getElementById("serviceType");
 let purpose = document.getElementById("bookingPurpose");
+let locationField = document.getElementById("bookingLocation");
 
 let preview = document.getElementById("photoPreview");
 let customerPhoto = "";
@@ -641,13 +642,14 @@ if(
 }
 
 if(
-!name.value ||
-!phone.value ||
+!name.value.trim() ||
+!phone.value.trim() ||
 !service.value ||
+!locationField || !locationField.value.trim() ||
 !date.value ||
 !time.value
 ){
-alert("Sab details bharo");
+alert("कृपया नाम, मोबाइल, सेवा, पूजा का स्थान, तारीख और समय भरें।");
 return;
 }
 
@@ -663,6 +665,7 @@ let msg =
 📅 Date: ${date.value}
 🕒 Time: ${time.value}
 📝 Purpose: ${purpose.value || "-"}
+📍 Location: ${locationField ? (locationField.value || "-") : "-"}
 🌐 Booked From :
 Pandit Dharmendra Dwivedi Website`;
 
@@ -678,6 +681,7 @@ list[editingBooking]={
     phone:phone.value,
     service:service.value,
 purpose:purpose.value,
+    location:locationField ? locationField.value : "",
     date:date.value,
     time:time.value,
     photo:customerPhoto || ""
@@ -726,6 +730,7 @@ let booking = saveBooking({
     phone:phone.value,
     service:service.value,
     purpose:purpose.value,
+    location:locationField ? locationField.value : "",
     date:date.value,
     time:time.value,
     photo:customerPhoto || "",
@@ -770,6 +775,7 @@ name.value="";
 phone.value="";
 service.value="";
 purpose.value="";
+if(locationField) locationField.value="";
 date.value="";
 time.value="";
 

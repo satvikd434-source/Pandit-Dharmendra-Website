@@ -65,11 +65,7 @@
         batch.set(ref, clean); item._cloudId = ref.id; count++;
       }
     }
-    if (admin) {
-      const keep = new Set(collection.map(x => x && x._cloudId).filter(Boolean));
-      const remote = await db.collection(key).get();
-      remote.docs.forEach(doc => { if (!keep.has(doc.id)) { batch.delete(doc.ref); count++; } });
-    }
+    // Never delete remote documents by comparing with localStorage. Local data can be stale or partial.
     if (count) await batch.commit();
     if (key === "appointments" && count && !applyingRemote) {
       // Persist generated IDs locally without recursively triggering cloud writes.

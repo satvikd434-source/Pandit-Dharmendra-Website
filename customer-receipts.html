@@ -1,34 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Receipts</title>
-
-<link rel="stylesheet" href="Style.css">
-<script src="customer.js"></script>
-
+<title>मेरी रसीदें | Pandit Dharmendra Dwivedi</title>
+<link rel="stylesheet" href="customer.css">
+<style>
+.receipt-page{width:100%;max-width:760px;margin:22px auto;padding:14px}.receipt-page h2{margin:8px 0 22px;text-align:center;color:#ffd36b;font-size:30px}.receipt-page .back-link{display:inline-block;color:#ffe1a0;text-decoration:none;margin:0 0 14px;font-weight:bold}.customer-receipt-card{background:#fff;color:#34251e;border:1px solid #d6a642;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 8px 22px #0003}.receipt-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #eee;padding-bottom:13px}.receipt-kicker{font-size:11px;letter-spacing:1px;color:#98713a;font-weight:bold}.receipt-card-top h3{margin:5px 0 0;font-size:19px;color:#71351f}.receipt-status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}.is-paid{background:#e4f5e9;color:#18733d}.is-partial{background:#fff2d5;color:#986300}.is-unpaid{background:#fde8e7;color:#a3211c}.receipt-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;padding:16px 0}.receipt-card-grid small{display:block;color:#786b63;font-size:12px;margin-bottom:4px}.receipt-card-grid strong{display:block;font-size:16px;overflow-wrap:anywhere}.receipt-paid{color:#18733d}.receipt-balance{color:#a3211c}.customer-receipt-view{width:100%;border:0;border-radius:10px;background:#176b48;color:#fff;padding:13px;font-size:16px;font-weight:bold;cursor:pointer}.receipt-empty{max-width:500px;margin:30px auto;text-align:center;background:#fff;color:#34251e;padding:28px 18px;border-radius:16px}.receipt-empty a{display:inline-block;margin-top:14px;padding:10px 18px;background:#176b48;color:white;border-radius:9px;text-decoration:none}.receipt-empty-icon{font-size:42px}@media(max-width:480px){.receipt-page{padding:10px}.receipt-page h2{font-size:25px}.customer-receipt-card{padding:14px}.receipt-card-grid{gap:12px 8px}.receipt-card-grid strong{font-size:14px}}
+</style>
 </head>
 <body>
-
-<div class="customer-page">
-
-<h2>🧾 My Receipts</h2>
-
-<div id="receiptList"></div>
-
-</div>
-
-<script>
-window.onload = function(){
-
-    if(typeof loadCustomerReceipts==="function"){
-        loadCustomerReceipts();
-    }
-
-};
-</script>
-
+<main class="receipt-page">
+<a class="back-link" href="customer-dashboard.html">← डैशबोर्ड पर वापस जाएँ</a>
+<h2>🧾 मेरी रसीदें</h2>
+<div id="receiptList" aria-live="polite"></div>
+</main>
+<script src="customer.js"></script>
+<script>window.addEventListener('DOMContentLoaded', loadCustomerReceipts);</script>
 </body>
 </html>
-

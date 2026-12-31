@@ -18,9 +18,9 @@
 
 <meta name="author" content="Pandit Dharmendra Dwivedi">
 
-<meta name="theme-color" content="#5a1d14">
+<meta name="theme-color" content="#e8dcc4">
 
-<link rel="icon" type="image/png" sizes="192x192" href="file_000000001dcc71f8a65b2157f5fe114b.png">
+<link rel="icon" type="image/png" sizes="192x192" href="brand-logo.png">
 
 <link rel="stylesheet" href="Style.css?v=9999">
 
@@ -32,7 +32,7 @@
 
     <button class="menu-btn" onclick="toggleMenu()">☰</button>
 
-    <img src="file_000000001dcc71f8a65b2157f5fe114b.png"
+    <img src="brand-logo.png"
          class="nav-logo"
          alt="Logo">
         <div class="nav-title">
@@ -68,7 +68,7 @@ Vastu Shastra & Astrology Services
 🏆 Trusted Astrology & Vastu Expert
 </div>
 
-        <img src="file_000000001dcc71f8a65b2157f5fe114b.png"
+        <img src="brand-logo.png"
              class="hero-logo"
              alt="Pandit Dharmendra Dwivedi">
 
@@ -530,21 +530,145 @@ Scan this QR using any UPI App
 </section>
 
 <section id="booking" class="booking">
+<div id="bookAppointment" class="appointment-box">
 
-    <div class="booking-container">
+    <h2 data-lang="bookAppointment">📅 Book Appointment</h2>
 
-        <h2>📅 Book Appointment</h2>
+    <div class="field">
+        <input
+            id="custName"
+            type="text"
+            required
+            data-lang-placeholder="yourName"
+            placeholder="👤 Your Name">
+    </div>
 
-        <a href="https://wa.me/917385540787?text=Namaste%20Pandit%20Ji%2C%20mujhe%20appointment%20book%20karna%20hai">
+    <div class="field">
+        <input
+            id="custPhone"
+            type="tel"
+            inputmode="tel"
+            pattern="[0-9+()\- ]{10,16}"
+            required
+            data-lang-placeholder="whatsappNumber"
+            placeholder="📱 WhatsApp Number">
+    </div>
 
-            <button class="map-btn">
-                Book Now
-            </button>
+    <div class="field">
+        <select id="serviceType" required>
 
-        </a>
+            <option value="" selected disabled data-lang="selectService">
+                🛕 Select Service
+            </option>
+
+            <option value="Vastu Consultation" data-lang="serviceVastu">
+                🏠 Vastu Consultation
+            </option>
+
+            <option value="Kundli Analysis" data-lang="serviceKundli">
+                🔯 Kundli Analysis
+            </option>
+
+            <option value="Griha Pravesh Puja" data-lang="serviceGriha">
+                🏡 Griha Pravesh Puja
+            </option>
+
+            <option value="Rudrabhishek" data-lang="serviceRudra">
+                🔱 Rudrabhishek
+            </option>
+
+            <option value="Mahamrityunjay Jaap" data-lang="serviceMahamrityunjay">
+                🕉️ Mahamrityunjay Jaap
+            </option>
+
+            <option value="Navgraha Shanti" data-lang="serviceNavgraha">
+                🌞 Navgraha Shanti
+            </option>
+
+            <option value="Satyanarayan Katha" data-lang="serviceSatyanarayan">
+                📖 Satyanarayan Katha
+            </option>
+
+            <option value="Other" data-lang="other">
+                ✨ Other
+            </option>
+
+        </select>
+    </div>
+
+    <div class="field">
+        <textarea
+            id="bookingPurpose"
+            data-lang-placeholder="purpose"
+            placeholder="📝 Purpose of Consultation / Puja"></textarea>
+    </div>
+
+    <div class="field upload-box">
+
+        <input
+            type="file"
+            id="customerPhoto"
+            accept="image/*"
+            hidden>
+
+        <label
+            for="customerPhoto"
+            class="upload-label"
+            data-lang="uploadPhoto">
+            📸 Upload Customer Photo (Optional)
+        </label>
+
+        <div id="fileName" class="file-name" style="display:none;"></div>
+
+        <img
+            id="photoPreview"
+            class="photo-preview"
+            style="display:none;">
 
     </div>
 
+
+    <div class="field">
+        <input id="bookingLocation" type="text" required placeholder="📍 पूजा / परामर्श का स्थान (शहर या पूरा पता)">
+    </div>
+
+    <div class="field date-box">
+
+        <input
+            id="bookDate"
+            type="date"
+            required>
+
+        <span data-lang="chooseDate">
+            📅 Choose Date
+        </span>
+
+    </div>
+
+    <div class="field date-box">
+
+        <input
+            id="bookTime"
+            type="time"
+            required>
+
+        <span data-lang="chooseTime">
+            🕒 Choose Time
+        </span>
+
+    </div>
+
+    <button
+        id="bookBtn"
+        type="button"
+        onclick="bookAppointment()"
+        data-lang="confirmBooking">
+        📞 Confirm Booking
+    </button>
+
+    <div id="bookingHistory"></div>
+
+</div>
 </section>
 
 <section id="contact" class="contact-form">
@@ -620,7 +744,7 @@ class="floating-wa">
 💳 Consultation Fees?
 </div>
 <div class="faq-answer">
-कुंडली परामर्श एवं धार्मिक अनुष्ठानों का शुल्क आवश्यकता, सेवा के प्रकार एवं स्थान के अनुसार निर्धारित किया जाता है।
+कुंडली परामर्श शुल्क ₹1101
 </div>
 </div>
 
@@ -1412,8 +1536,8 @@ Login
 
 <!-- AI DIVINE CHAT: FAQ fallback + optional secure backend -->
 <style>
-#divineChatFab{position:fixed;right:18px;bottom:86px;z-index:9998;border:0;border-radius:28px;padding:13px 18px;background:#176b45;color:#fff;font-weight:700;box-shadow:0 4px 18px #0003}
-#divineChatPanel{display:none;position:fixed;right:14px;bottom:145px;width:min(360px,calc(100vw - 28px));height:460px;max-height:65vh;background:#fff;color:#241b16;border:1px solid #c9a45c;border-radius:18px;z-index:9999;box-shadow:0 8px 30px #0004;overflow:hidden;font-family:Arial,sans-serif}
+#divineChatFab{position:fixed;right:18px;bottom:24px;z-index:9998;border:0;border-radius:28px;padding:13px 18px;background:#176b45;color:#fff;font-weight:700;box-shadow:0 4px 18px #0003}
+#divineChatPanel{display:none;position:fixed;right:14px;bottom:92px;width:min(360px,calc(100vw - 28px));height:460px;max-height:65vh;background:#fff;color:#241b16;border:1px solid #c9a45c;border-radius:18px;z-index:9999;box-shadow:0 8px 30px #0004;overflow:hidden;font-family:Arial,sans-serif}
 #divineChatHead{background:#5b321f;color:#fff;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
 #divineChatMsgs{height:calc(100% - 120px);overflow:auto;padding:12px;background:#fffaf1}
 .dc-msg{padding:9px 11px;margin:7px 0;border-radius:12px;max-width:90%;white-space:pre-wrap;font-size:14px;line-height:1.4}
@@ -1421,10 +1545,15 @@ Login
 #divineChatForm{display:flex;gap:6px;padding:9px;border-top:1px solid #eee}
 #divineChatInput{min-width:0;flex:1;padding:10px;border:1px solid #c9b99e;border-radius:10px}
 #divineChatForm button{border:0;border-radius:10px;background:#176b45;color:#fff;padding:0 14px}
+@media(max-width:600px){
+#divineChatFab{right:16px;bottom:22px;z-index:10001;padding:12px 16px;font-size:14px}
+#divineChatPanel{right:10px;bottom:82px;width:calc(100vw - 20px);max-height:72vh}
+#topBtn{right:18px;bottom:92px;z-index:9998}
+}
 </style>
-<button id="divineChatFab" type="button">💬 पंडित जी चैट</button>
-<section id="divineChatPanel" aria-label="पंडित जी चैट">
- <div id="divineChatHead"><strong>🙏 पंडित जी चैट</strong><button id="divineChatClose" type="button" style="background:none;color:white;border:0;font-size:20px">×</button></div>
+<button id="divineChatFab" type="button">💬 Pandit Ji Chat</button>
+<section id="divineChatPanel" aria-label="Pandit Ji Chat">
+ <div id="divineChatHead"><strong>🙏 Pandit Ji Chat</strong><button id="divineChatClose" type="button" style="background:none;color:white;border:0;font-size:20px">×</button></div>
  <div id="divineChatMsgs"><div class="dc-msg dc-bot">नमस्ते! पूजा, वास्तु और ज्योतिष से जुड़े सामान्य प्रश्न पूछें। व्यक्तिगत कुंडली विश्लेषण के लिए पंडित जी से संपर्क करें।</div></div>
  <form id="divineChatForm"><input id="divineChatInput" maxlength="600" placeholder="अपना सवाल लिखें..." autocomplete="off" required><button type="submit">भेजें</button></form>
 </section>
@@ -1471,6 +1600,16 @@ function payWithUPIApp(app){
   const pkg=packages[app];
   if(!pkg){window.location.href=upi;return;}
   window.location.href='intent://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&cu=INR&tn='+encodeURIComponent(tn)+'#Intent;scheme=upi;package='+pkg+';end';
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
 }
 </script>
 

@@ -125,10 +125,12 @@ function loadCustomerDashboard(){
 }
 
 function logoutCustomer(){
-
     localStorage.removeItem("customerSession");
-
-    location.href="customer.html";
+    if (window.firebase && firebase.auth) {
+        firebase.auth().signOut().finally(() => location.href="customer.html");
+    } else {
+        location.href="customer.html";
+    }
 }
 
 window.addEventListener("load",()=>{
@@ -197,55 +199,42 @@ function paymentHistory(){
 }
 
 function loadCustomerReceipts(){
-
-    let customer = JSON.parse(
-        localStorage.getItem("customerSession")
-    );
-
-    if(!customer) return;
-
-    let appointments = JSON.parse(
-        localStorage.getItem("appointments") || "[]"
-    );
-
-    let history = JSON.parse(
-        localStorage.getItem("historyAppointments") || "[]"
-    );
-
-    let list = [...appointments, ...history].filter(x =>
-        x.phone === customer.phone
-    );
-
-    let box = document.getElementById("receiptList");
-
+    let customer = JSON.parse(localStorage.getItem("customerSession") || "null");
+    const box = document.getElementById("receiptList");
     if(!box) return;
+    if(!customer){ box.innerHTML = '<div class="receipt-empty"><div class="receipt-empty-icon">🔐</div><h3>कृपया पहले Customer Login करें</h3><a href="customer.html">Login</a></div>'; return; }
+    const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+    const history = JSON.parse(localStorage.getItem("historyAppointments") || "[]");
+    const list = [...appointments, ...history].filter(x => x.phone === customer.phone);
+    if(!list.length){ box.innerHTML = '<div class="receipt-empty"><div class="receipt-empty-icon">🧾</div><h3>अभी कोई रसीद उपलब्ध नहीं है</h3><p>बुकिंग और भुगतान दर्ज होने के बाद रसीद यहाँ दिखाई देगी।</p></div>'; return; }
+    const safe = v => String(v ?? "-").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    box.innerHTML = list.map((x,i) => {
+        const total = Number(x.fees || 0), paid = Number(x.received || 0), balance = Number(x.balance ?? Math.max(0,total-paid));
+        const status = balance <= 0 && total > 0 ? 'Paid' : paid > 0 ? 'Partial' : 'Pending';
+        return `<article class="customer-receipt-card" id="receipt-${i}">
+          <div class="receipt-card-top"><div><div class="receipt-kicker">VASTU SHASTRA & ASTROLOGY SERVICES</div><h3>🧾 PAYMENT RECEIPT</h3></div><span class="receipt-status ${status==='Paid'?'is-paid':status==='Partial'?'is-partial':'is-unpaid'}">${status}</span></div>
+          <div class="receipt-card-grid">
+            <div><small>Receipt No.</small><strong>${safe(x.receiptNo)}</strong></div>
+            <div><small>Booking ID</small><strong>${safe(x.bookingId)}</strong></div>
+            <div><small>Customer Name</small><strong>${safe(x.name)}</strong></div>
+            <div><small>Mobile</small><strong>${safe(x.phone)}</strong></div>
+            <div><small>Puja / Service</small><strong>${safe(x.service)}</strong></div>
+            <div><small>Date & Time</small><strong>${safe(x.date)} ${safe(x.time)}</strong></div>
+            <div><small>Total Amount</small><strong>₹${total.toFixed(2)}</strong></div>
+            <div><small>Paid Amount</small><strong class="receipt-paid">₹${paid.toFixed(2)}</strong></div>
+            <div><small>Balance</small><strong class="receipt-balance">₹${balance.toFixed(2)}</strong></div>
+          </div><button type="button" class="customer-receipt-view" onclick="printCustomerReceipt('receipt-${i}')">🖨️ Print / Save PDF</button>
+        </article>`;
+    }).join("");
+}
 
-    if(list.length === 0){
-        box.innerHTML = "<h3>No Receipts Found</h3>";
-        return;
-    }
-
-    box.innerHTML = list.map(x => `
-        <div class="booking-card">
-            <h3>${x.name}</h3>
-
-            <p>🧾 Receipt No : ${x.receiptNo}</p>
-
-            <p>🆔 Booking ID : ${x.bookingId}</p>
-
-            <p>📅 ${x.date}</p>
-
-            <p>🕒 ${x.time}</p>
-
-            <p>💰 Total : ₹${x.fees || 0}</p>
-
-            <p>✅ Paid : ₹${x.received || 0}</p>
-
-            <p>💳 Balance : ₹${x.balance || 0}</p>
-
-        </div>
-    `).join("");
-
+function printCustomerReceipt(id){
+    const card = document.getElementById(id);
+    if(!card) return;
+    const win = window.open('', '_blank', 'width=800,height=700');
+    if(!win){ alert('कृपया इस साइट के लिए popup की अनुमति दें।'); return; }
+    win.document.write('<!doctype html><html><head><title>Payment Receipt</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:20px;color:#34251e}.customer-receipt-card{max-width:700px;margin:auto;border:1px solid #c99b42;border-radius:12px;padding:18px}.receipt-card-top{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:12px}.receipt-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0}.receipt-card-grid small{display:block;color:#666}.receipt-card-grid strong{overflow-wrap:anywhere}.customer-receipt-view{display:none}@media print{body{padding:0}}</style></head><body>'+card.outerHTML+'</body></html>');
+    win.document.close(); win.focus(); setTimeout(()=>win.print(),250);
 }
 
 function loadCustomerPayments(){

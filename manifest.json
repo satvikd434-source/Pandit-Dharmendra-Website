@@ -1,19 +1,24 @@
 {
-"name":"Pandit Dharmendra Dwivedi",
-"short_name":"Pandit Ji",
-"start_url":"./",
-"display":"standalone",
-"background_color":"#2d1b18",
-"theme_color":"#d4a75f",
-
-"icons":[
-{
-"src":"file_000000001dcc71f8a65b2157f5fe114b.png",
-
-"sizes":"192x192",
-
-"type":"image/png"
-}
-]
-
+  "name": "Pandit Dharmendra Dwivedi | Vastu Shastra & Astrology Services",
+  "short_name": "Pandit Ji",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e6",
+  "theme_color": "#e8dcc4",
+  "description": "Vastu Shastra, Astrology and Puja services by Pandit Dharmendra Dwivedi.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
