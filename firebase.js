@@ -22,6 +22,7 @@
   let applyingRemote = false;
   let appointmentsUnsub = null;
   let historyUnsub = null;
+  let pendingCloudSave = Promise.resolve();
 
   const read = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; } };
   const writeRemoteSnapshot = (key, docs) => {
@@ -80,10 +81,28 @@
     if (this !== localStorage || applyingRemote || !["appointments", "historyAppointments"].includes(key)) return;
     let parsed;
     try { parsed = JSON.parse(value); } catch (_) { return; }
-    publishLocalCollection(key, parsed).catch(err => {
+    pendingCloudSave = publishLocalCollection(key, parsed).catch(err => {
       console.error("Cloud save failed for " + key, err);
       window.dispatchEvent(new CustomEvent("firebase-save-error", { detail: err }));
+      throw err;
     });
+  };
+
+  window.firebaseWaitForAuth = async () => {
+    if (auth.currentUser) return auth.currentUser;
+    return await new Promise(resolve => {
+      const unsubscribe = auth.onAuthStateChanged(user => { unsubscribe(); resolve(user); });
+    });
+  };
+  window.firebaseWaitForPendingSaves = async () => pendingCloudSave;
+  window.firebaseGetCustomerBookings = async () => {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Customer login required");
+    const [active, history] = await Promise.all([
+      db.collection("appointments").where("customerUid", "==", user.uid).get(),
+      db.collection("historyAppointments").where("customerUid", "==", user.uid).get()
+    ]);
+    return [...active.docs, ...history.docs].map(d => ({ ...d.data(), _cloudId: d.id }));
   };
 
   window.firebaseLoadAdminData = async () => {
@@ -94,6 +113,9 @@
     ]);
     writeRemoteSnapshot("appointments", appointments.docs.map(d => ({ ...d.data(), _cloudId: d.id })));
     writeRemoteSnapshot("historyAppointments", history.docs.map(d => ({ ...d.data(), _cloudId: d.id })));
+    // Legacy bookings are intentionally not auto-linked by typed phone number.
+    // Phone entry is not OTP verification; auto-linking could expose another person's history.
+    // An Admin must verify ownership before assigning customerUid to a legacy record.
     if (appointmentsUnsub) appointmentsUnsub();
     if (historyUnsub) historyUnsub();
     appointmentsUnsub = db.collection("appointments").onSnapshot(snap => {

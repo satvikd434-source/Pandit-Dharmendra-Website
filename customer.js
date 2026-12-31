@@ -66,7 +66,7 @@ function loadCustomerDashboard(){
         document.getElementById("customerPhoto").src =
             (customer.photo && customer.photo!=="")
             ? customer.photo
-            : "default-user.png";
+            : "default-user.png.png";
 
         document.getElementById("bookingDate").textContent =
             "No Active Booking";
@@ -99,7 +99,7 @@ function loadCustomerDashboard(){
     document.getElementById("customerPhoto").src =
         (customer.photo && customer.photo!=="")
         ? customer.photo
-        : "default-user.png";
+        : "default-user.png.png";
 
     document.getElementById("bookingDate").textContent =
         customer.date + " " + customer.time;
@@ -145,7 +145,7 @@ setInterval(() => {
     if (document.getElementById("customerName")) {
         loadCustomerDashboard();
     }
-}, 3000);
+}, 30000);
 
 function loadCustomerBookings(){
 
@@ -389,7 +389,7 @@ function loadCustomerProfile(){
     document.getElementById("profilePhoto").src =
         customer.photo && customer.photo!=""
         ? customer.photo
-        : "default-user.png";
+        : "default-user.png.png";
 
     document.getElementById("profileName").textContent =
         customer.name || "-";
@@ -686,3 +686,30 @@ Your request is waiting for Admin Approval.`
     location.href = "customer-dashboard.html";
 
 }
+
+// ===== Verified Firebase customer portal overrides =====
+async function getMyCustomerBookings(){
+  const customer=JSON.parse(localStorage.getItem("customerSession")||"null");
+  if(!customer || !customer.authUid) return null;
+  if(!window.firebaseGetCustomerBookings) throw new Error("Firebase customer service is unavailable");
+  // Firebase restores a persisted session asynchronously on a fresh device/page load.
+  // Wait for that restoration before deciding whether to use cloud data.
+  let current = window.firebaseAuth && window.firebaseAuth.currentUser;
+  if (!current && window.firebaseWaitForAuth) {
+    current = await window.firebaseWaitForAuth();
+  }
+  if(!current || current.uid!==customer.authUid) throw new Error("Customer authentication could not be verified. Please login again.");
+  return await window.firebaseGetCustomerBookings();
+}
+function customerSafe(v){return String(v??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadCustomerDashboard(){
+ const customer=JSON.parse(localStorage.getItem("customerSession")||"null");if(!customer){location.href="customer.html";return;}
+ let list=await getMyCustomerBookings();if(list===null){const a=JSON.parse(localStorage.getItem("appointments")||"[]"),h=JSON.parse(localStorage.getItem("historyAppointments")||"[]");list=[...a,...h].filter(x=>x.phone===customer.phone);}
+ list.sort((a,b)=>new Date((b.date||"")+" "+(b.time||""))-new Date((a.date||"")+" "+(a.time||"")));const x=list.find(v=>!v.completed)||list[0]||{};
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};set("customerName","Welcome, "+(customer.name||"Customer"));set("customerPhoneText",customer.phone||"-");const img=document.getElementById("customerPhoto");if(img)img.src=customer.photo||"default-user.png.png";
+ set("bookingDate",x.date?(x.date+" "+(x.time||"")):"No Booking Found");set("bookingStatus",x.date?(x.completed?"Completed":"Upcoming"):"-");set("bookingIdText",x.bookingId||"-");set("receiptNoText",x.receiptNo||"-");set("totalFees","₹"+Number(x.fees||0));set("paidAmount","₹"+Number(x.received||0));set("balanceAmount","₹"+Number(x.balance||0));
+}
+async function loadCustomerBookings(){const customer=JSON.parse(localStorage.getItem("customerSession")||"null"),box=document.getElementById("bookingList");if(!box)return;if(!customer){box.innerHTML='<p>कृपया <a href="customer.html">Login</a> करें।</p>';return;}let list=await getMyCustomerBookings();if(list===null){const a=JSON.parse(localStorage.getItem("appointments")||"[]"),h=JSON.parse(localStorage.getItem("historyAppointments")||"[]");list=[...a,...h].filter(x=>x.phone===customer.phone);}box.innerHTML=list.length?list.map(x=>`<div class="booking-card"><h3>${customerSafe(x.name)}</h3><p>📅 ${customerSafe(x.date)} | 🕒 ${customerSafe(x.time)}</p><p>🛕 ${customerSafe(x.service)}</p><p>🆔 ${customerSafe(x.bookingId||"-")}</p><p>💰 ₹${Number(x.fees||0)} | Paid ₹${Number(x.received||0)} | Balance ₹${Number(x.balance||0)}</p><p>${x.completed?"Completed":"Upcoming"}</p></div>`).join(""):"<h3>No Bookings Found</h3>";}
+async function loadCustomerReceipts(){const box=document.getElementById("receiptList");if(!box)return;const customer=JSON.parse(localStorage.getItem("customerSession")||"null");if(!customer){box.innerHTML='<p>कृपया <a href="customer.html">Login</a> करें।</p>';return;}let list=await getMyCustomerBookings();if(list===null){const a=JSON.parse(localStorage.getItem("appointments")||"[]"),h=JSON.parse(localStorage.getItem("historyAppointments")||"[]");list=[...a,...h].filter(x=>x.phone===customer.phone);}if(!list.length){box.innerHTML="अभी कोई रसीद उपलब्ध नहीं है।";return;}box.innerHTML=list.map((x,i)=>`<article class="customer-receipt-card" id="receipt-${i}"><h3>🧾 PAYMENT RECEIPT</h3><p>Receipt: ${customerSafe(x.receiptNo)} | Booking: ${customerSafe(x.bookingId)}</p><p>${customerSafe(x.name)} — ${customerSafe(x.service)}</p><p>${customerSafe(x.date)} ${customerSafe(x.time)}</p><p>Total ₹${Number(x.fees||0)} | Paid ₹${Number(x.received||0)} | Balance ₹${Number(x.balance||0)}</p><button type="button" onclick="printCustomerReceipt('receipt-${i}')">Print / Save PDF</button></article>`).join("");}
+async function loadCustomerPayments(){const box=document.getElementById("paymentList");if(!box)return;const customer=JSON.parse(localStorage.getItem("customerSession")||"null");if(!customer){box.innerHTML="Please login.";return;}let list=await getMyCustomerBookings();if(list===null){const a=JSON.parse(localStorage.getItem("appointments")||"[]"),h=JSON.parse(localStorage.getItem("historyAppointments")||"[]");list=[...a,...h].filter(x=>x.phone===customer.phone);}box.innerHTML=list.length?list.map(x=>`<div class="booking-card"><h3>${customerSafe(x.bookingId||"Booking")}</h3><p>Total ₹${Number(x.fees||0)} · Paid ₹${Number(x.received||0)} · Balance ₹${Number(x.balance||0)}</p></div>`).join(""):"No Payment History Found";}
+async function loadCustomerProfile(){const c=JSON.parse(localStorage.getItem("customerSession")||"null");if(!c)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};set("profileName",c.name||"-");set("profilePhone",c.phone||"-");set("profileBookingId","-");set("profileReceiptNo","-");set("profileDate","-");set("profileTime","-");set("profileFees","₹0");set("profilePaid","₹0");set("profileBalance","₹0");const img=document.getElementById("profilePhoto");if(img)img.src=c.photo||"default-user.png.png";}
