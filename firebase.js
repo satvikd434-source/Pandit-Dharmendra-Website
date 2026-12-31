@@ -22,7 +22,8 @@
   let applyingRemote = false;
   let appointmentsUnsub = null;
   let historyUnsub = null;
-  let pendingCloudSave = Promise.resolve();
+  // Track every Firestore write so overlapping localStorage writes cannot hide failures.
+  const pendingCloudSaves = [];
 
   const read = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; } };
   const writeRemoteSnapshot = (key, docs) => {
@@ -91,11 +92,12 @@
     if (this !== localStorage || applyingRemote || !["appointments", "historyAppointments"].includes(key)) return;
     let parsed;
     try { parsed = JSON.parse(value); } catch (_) { return; }
-    pendingCloudSave = publishLocalCollection(key, parsed).catch(err => {
+    const cloudSave = publishLocalCollection(key, parsed).catch(err => {
       console.error("Cloud save failed for " + key, err);
       window.dispatchEvent(new CustomEvent("firebase-save-error", { detail: err }));
       throw err;
     });
+    pendingCloudSaves.push(cloudSave);
   };
 
   window.firebaseWaitForAuth = async () => {
@@ -104,7 +106,19 @@
       const unsubscribe = auth.onAuthStateChanged(user => { unsubscribe(); resolve(user); });
     });
   };
-  window.firebaseWaitForPendingSaves = async () => pendingCloudSave;
+  window.firebaseWaitForPendingSaves = async () => {
+    // Include writes queued while an earlier batch is completing, and wait for
+    // every write in each batch before returning the first failure.
+    let firstError = null;
+    while (pendingCloudSaves.length) {
+      const currentBatch = pendingCloudSaves.splice(0, pendingCloudSaves.length);
+      const results = await Promise.allSettled(currentBatch);
+      for (const result of results) {
+        if (result.status === "rejected" && !firstError) firstError = result.reason;
+      }
+    }
+    if (firstError) throw firstError;
+  };
   window.firebaseSaveCustomerProfile = async (profile) => {
     const user = await window.firebaseWaitForAuth();
     if (!user || !profile || profile.authUid !== user.uid) throw new Error("Customer authentication required");

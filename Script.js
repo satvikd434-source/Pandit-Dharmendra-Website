@@ -725,30 +725,47 @@ btn.disabled=false;
 return;
 }
 
-const signedCustomer = JSON.parse(localStorage.getItem("customerSession") || "null");
-const firebaseUser = window.firebaseWaitForAuth ? await window.firebaseWaitForAuth() : (window.firebaseAuth && window.firebaseAuth.currentUser);
-const customerUid = signedCustomer && firebaseUser && signedCustomer.authUid === firebaseUser.uid && String(signedCustomer.phone).replace(/\D/g, "") === String(phone.value).replace(/\D/g, "") ? firebaseUser.uid : "";
-let booking = saveBooking({
-    customerUid,
-    customerEmail: customerUid ? (signedCustomer.email || "") : "",
-    name:name.value,
-    phone:phone.value,
-    service:service.value,
-    purpose:purpose.value,
-    location:locationField ? locationField.value : "",
-    date:date.value,
-    time:time.value,
-    photo:customerPhoto || "",
-    amount:0,
-    paid:false
-});
-
+let booking;
+let localBookingSaved = false;
 try {
-    if (window.firebaseWaitForPendingSaves) await window.firebaseWaitForPendingSaves();
+    if (typeof window.firebaseWaitForPendingSaves !== "function") {
+        throw new Error("Firebase integration did not initialize.");
+    }
+    const signedCustomer = JSON.parse(localStorage.getItem("customerSession") || "null");
+    const firebaseUser = window.firebaseWaitForAuth
+        ? await window.firebaseWaitForAuth()
+        : (window.firebaseAuth && window.firebaseAuth.currentUser);
+    const customerUid = signedCustomer && firebaseUser &&
+        signedCustomer.authUid === firebaseUser.uid &&
+        String(signedCustomer.phone).replace(/\\D/g, "") === String(phone.value).replace(/\\D/g, "")
+        ? firebaseUser.uid : "";
+
+    booking = saveBooking({
+        customerUid,
+        customerEmail: customerUid ? (signedCustomer.email || "") : "",
+        name:name.value,
+        phone:phone.value,
+        service:service.value,
+        purpose:purpose.value,
+        location:locationField ? locationField.value : "",
+        date:date.value,
+        time:time.value,
+        photo:customerPhoto || "",
+        amount:0,
+        paid:false
+    });
+    localBookingSaved = true;
+
+    // Do not show booking success until Firestore confirms the write.
+    await window.firebaseWaitForPendingSaves();
 } catch (cloudError) {
     console.error("Booking cloud save failed", cloudError);
-    alert("बुकिंग इस डिवाइस पर सेव हुई, लेकिन Firebase में नहीं पहुँची। कृपया Admin से संपर्क करें; इसे सफल ऑनलाइन बुकिंग न मानें।");
-    btn.innerHTML="📞 Confirm Booking"; btn.disabled=false; return;
+    alert(localBookingSaved
+        ? "बुकिंग इस डिवाइस पर सेव हुई, लेकिन Firebase में सेव नहीं हुई। इसे confirmed online booking न मानें। कृपया Admin से संपर्क करें।"
+        : "बुकिंग की पुष्टि नहीं हो सकी। Firebase/Internet connection जाँचकर दोबारा प्रयास करें।");
+    btn.innerHTML="📞 Confirm Booking";
+    btn.disabled=false;
+    return;
 }
 
 renderBookings();
