@@ -14,6 +14,7 @@
 <div class="login-container"><div class="login-card">
 <img src="file_000000001dcc71f8a65b2157f5fe114b.png" class="logo" alt="Vastu Shastra & Astrology Services">
 <h2>Customer Login</h2><p>Pandit Dharmendra Dwivedi</p>
+<div id="customerPhoneStep" style="display:none;margin:16px 0;text-align:left"><label for="customerMobile" style="display:block;font-weight:600;margin-bottom:8px">Booking में दिया हुआ मोबाइल नंबर</label><input id="customerMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #c9b99e;border-radius:10px;font-size:16px"><button type="button" onclick="saveCustomerProfile()" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#b58a3a;color:white;font-weight:700">Continue to Dashboard</button></div>
 <button type="button" id="googleLoginBtn" class="google-login-btn" onclick="customerGoogleLogin()"><span class="google-mark">G</span> Continue with Google</button>
 <div id="loginStatus" class="login-status" role="status" aria-live="polite"></div>
 <p class="login-note">अपने Google अकाउंट से सुरक्षित रूप से लॉगिन करें। इस विकल्प में SMS OTP की आवश्यकता नहीं है।</p>
@@ -21,26 +22,27 @@
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <script>
 const customerFirebaseConfig={apiKey:"AIzaSyDFUjiTXqwGPD-Y3NYcbl7VAlQ6aXusYPI",authDomain:"pandit-dharmendra-website.firebaseapp.com",projectId:"pandit-dharmendra-website",storageBucket:"pandit-dharmendra-website.firebasestorage.app",messagingSenderId:"1067988447345",appId:"1:1067988447345:web:53732bf0333024858aebd0"};
 if(!firebase.apps.length) firebase.initializeApp(customerFirebaseConfig);
-const customerAuth=firebase.auth();
-const googleProvider=new firebase.auth.GoogleAuthProvider();
-googleProvider.setCustomParameters({prompt:'select_account'});
-function customerLoginStatus(message,isError=false){const el=document.getElementById('loginStatus');el.textContent=message;el.style.color=isError?'#b00020':'#276738';}
-async function saveGoogleCustomer(user){
-  if(!user) throw new Error('Google अकाउंट की जानकारी नहीं मिली।');
-  const customer={name:user.displayName||'Customer',email:user.email||'',googleEmail:user.email||'',photo:user.photoURL||'',authUid:user.uid,authProvider:'google',googleVerified:!!user.emailVerified,loginAt:new Date().toISOString()};
-  localStorage.setItem('customerSession',JSON.stringify(customer));
-  customerLoginStatus('Google Login सफल। आपका Customer Dashboard खुल रहा है…');
-  window.location.replace('customer-dashboard.html');
+const customerAuth=firebase.auth(), customerDb=firebase.firestore();
+const googleProvider=new firebase.auth.GoogleAuthProvider(); googleProvider.setCustomParameters({prompt:'select_account'});
+let pendingGoogleUser=null;
+function customerLoginStatus(message,isError=false){const el=document.getElementById('loginStatus');if(el){el.textContent=message;el.style.color=isError?'#b00020':'#276738';}}
+async function saveGoogleCustomer(user){if(!user)throw new Error('Google अकाउंट की जानकारी नहीं मिली।');pendingGoogleUser=user;document.getElementById('googleLoginBtn').style.display='none';document.getElementById('customerPhoneStep').style.display='block';customerLoginStatus('Google Login सफल। अब Booking में दिया हुआ मोबाइल नंबर भरें।');}
+async function saveCustomerProfile(){
+ const phone=(document.getElementById('customerMobile').value||'').replace(/\D/g,'');
+ if(!/^[6-9]\d{9}$/.test(phone)){customerLoginStatus('सही 10 अंकों का भारतीय मोबाइल नंबर भरें।',true);return;}
+ const user=pendingGoogleUser||customerAuth.currentUser;if(!user){customerLoginStatus('Google Login दोबारा करें।',true);return;}
+ const customer={name:user.displayName||'Customer',email:user.email||'',photo:user.photoURL||'',phone,authUid:user.uid,authProvider:'google',googleVerified:!!user.emailVerified,loginAt:new Date().toISOString()};
+ try{await customerDb.collection('customers').doc(user.uid).set({name:customer.name,email:customer.email,phone,photo:customer.photo,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});localStorage.setItem('customerSession',JSON.stringify(customer));customerLoginStatus('प्रोफाइल सेव हो गई। Dashboard खुल रहा है…');location.replace('customer-dashboard.html');}
+ catch(e){console.error(e);customerLoginStatus('प्रोफाइल सेव नहीं हुई। Firebase Firestore Rules अपडेट होना जरूरी है।',true);}
 }
-async function customerGoogleLogin(){
-  const btn=document.getElementById('googleLoginBtn');btn.disabled=true;customerLoginStatus('Google Login खोला जा रहा है…');
-  try{const result=await customerAuth.signInWithPopup(googleProvider);await saveGoogleCustomer(result.user);}
-  catch(error){console.error('Google customer login failed:',error);let message='Google Login नहीं हो पाया। कृपया दोबारा प्रयास करें।';if(error.code==='auth/unauthorized-domain')message='Firebase में GitHub Pages domain Authorized domains में जोड़ना बाकी है।';else if(error.code==='auth/popup-blocked')message='Browser ने popup रोका है। Popup अनुमति देकर फिर प्रयास करें।';else if(error.code==='auth/popup-closed-by-user')message='Login popup बंद हो गया। फिर से Google Login दबाएँ।';else if(error.code==='auth/operation-not-allowed')message='Firebase Authentication में Google provider enable करना बाकी है।';customerLoginStatus(message,true);btn.disabled=false;}
-}
-customerAuth.getRedirectResult().then(result=>{if(result&&result.user)saveGoogleCustomer(result.user);}).catch(error=>{console.error(error);customerLoginStatus('Google Login पूरा नहीं हुआ। दोबारा प्रयास करें।',true);});
+async function customerGoogleLogin(){const btn=document.getElementById('googleLoginBtn');btn.disabled=true;customerLoginStatus('Google Login खोला जा रहा है…');try{const r=await customerAuth.signInWithPopup(googleProvider);await saveGoogleCustomer(r.user);}catch(e){console.error(e);let m='Google Login नहीं हो पाया। फिर प्रयास करें।';if(e.code==='auth/unauthorized-domain')m='Firebase Authorized domains में GitHub Pages domain जोड़ना बाकी है।';else if(e.code==='auth/popup-blocked')m='Browser popup रोक रहा है। Popup अनुमति दें।';else if(e.code==='auth/operation-not-allowed')m='Firebase Authentication में Google provider enable करें।';customerLoginStatus(m,true);btn.disabled=false;}}
+customerAuth.getRedirectResult().then(r=>{if(r&&r.user)saveGoogleCustomer(r.user);}).catch(e=>{console.error(e);customerLoginStatus('Google Login पूरा नहीं हुआ। दोबारा प्रयास करें।',true);});
 </script>
+<script src="firebase.js"></script>
 <script src="customer.js"></script>
 </body></html>
