@@ -737,12 +737,14 @@ try {
         : (window.firebaseAuth && window.firebaseAuth.currentUser);
     const customerUid = signedCustomer && firebaseUser &&
         signedCustomer.authUid === firebaseUser.uid &&
-        String(signedCustomer.phone).replace(/\\D/g, "") === String(phone.value).replace(/\\D/g, "")
+        String(signedCustomer.phone).replace(/\D/g, "") === String(phone.value).replace(/\D/g, "")
         ? firebaseUser.uid : "";
 
     booking = saveBooking({
-        customerUid,
-        customerEmail: customerUid ? (signedCustomer.email || "") : "",
+        ...(customerUid ? {
+            customerUid,
+            customerEmail: signedCustomer.email || ""
+        } : {}),
         name:name.value,
         phone:phone.value,
         service:service.value,
